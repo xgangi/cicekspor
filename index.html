@@ -254,6 +254,7 @@ details.lgc>summary.lgs:focus-visible{outline:2px solid #9cc8f5;border-radius:6p
 }
 header>.in{position:relative}
 .ls .sep2{align-self:stretch;width:1px;background:#4f7fc4;margin:2px 0}
+.alt .yon{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));gap:6px;margin:4px 0 14px}.alt .yo{width:auto;min-width:0}.alt .yph{width:44px;height:44px}
 .alt .upd{display:block;position:static;text-align:center}
 .alt .upd span{display:inline}
 .alt{margin-top:auto;border-top:2px solid var(--pk);padding:10px 16px 12px}
@@ -1280,7 +1281,7 @@ main{padding:0}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-26T15:42";
+const GUNCELLEME="2026-12-26T15:46";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -1602,6 +1603,8 @@ const YTC={E:'https://www.youtube.com/@EfendiLig',B:'https://www.youtube.com/@Bo
  <span class="hmeta"><span>📅 ${dLong(m)}</span><span>🕘 ${m.t}</span><span>📍 ${v||'Konum bilgisi girilmedi'}</span>${w?`<span>${w.i} ${w.t} · ${w.c}°C · yağış %${w.p} · rüzgâr ${w.r} km/sa</span>`:''}</span>
  </div>${liveOf(m)?`<a class="hlive" href="${YTC[m.l==='E'?'E':'B']}/live" target="_blank" rel="noopener"><span class="hdot"></span>CANLI · Maçın yayınını izle<small>${ytN(m.l)} YouTube kanalı</small></a>`:''}<div class="hact"><button type="button" class="hkp" data-kpopen><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/></svg>Kadro</button>${calB(m,'hkp')}</div>`}
 const liveOf=m=>{const k=dK(m);if(!k||!k.t)return false;const t0=new Date(k.s+'+03:00').getTime(),n=Date.now();return n>=t0-15*6e4&&n<=t0+80*6e4};setInterval(()=>{try{heroR();document.querySelectorAll('[data-kal]').forEach(e=>{e.textContent=kalT(D[+e.dataset.kal])||'Maç başladı'})}catch(e){}},60000);
+// telefonda başkan ve kaptanlar sayfanın altında: pembe çizgi ile son güncelleme arasında
+{const y=document.getElementById('yon'),ev=y.parentNode,sn=y.nextSibling,q=matchMedia('(max-width:600px)'),f=()=>{if(q.matches)document.querySelector('.alt .upd').before(y);else ev.insertBefore(y,sn)};q.addEventListener('change',f);f()}
 function yonR(){document.getElementById('yon').innerHTML=YON.map(([r,k])=>`<button type="button" class="yo" data-yo="${k}" title="Oyuncu detayı">${av(k,'yph')}<span class="yr">${r}</span><b>${PL[k].n}</b></button>`).join('')}
 document.getElementById('yon').addEventListener('click',e=>{const b=e.target.closest('[data-yo]');if(!b)return;const k=b.dataset.yo;sel=Object.keys(NK).find(n=>NK[n]===k)||PL[k].n;pk=k;cl='all';setOyn();head();pick();draw();oyAc()});
 let lgSel=null,pdG='t';let kdSel=null,kdIki=false,kSort={k:'no',d:1};const kS=(l,k,h)=>`<span class="ksb ksx">${h}</span>`;const KST={no:'Forma numarasına göre sırala',ad:'Oyuncu adına göre sırala',mc:'Kadroda olduğu maç sayısına göre sırala',mn:'Oynama süresine göre sırala'};const kB=(l,k,h)=>{const s=kSort,on=s.k===k;return `<button type="button" class="ksb${on?' on':''}" data-ksort="${k}" title="${KST[k]}" aria-label="${KST[k]}">${h}${on?`<i class="ska">${s.d<0?'▼':'▲'}</i>`:''}</button>`};

@@ -1193,7 +1193,7 @@ main{padding:0}
 .nmu .hcz{text-align:center}
 .nmd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;margin:0 16px;padding:5px 0;border-top:1px solid #2c5aa3;color:#cfe2fb;font:400 14px Barlow,sans-serif}.nmd>span,.nmd a{display:flex;align-items:center;gap:7px;min-height:34px}.nmd a{color:#fff;font-weight:600;text-decoration:none}.nmd a.nmy{color:#cfe2fb;font-weight:400}.nmd a:hover{text-decoration:underline;text-underline-offset:4px}.nmd a:focus-visible{outline:2px solid var(--pk);outline-offset:3px;border-radius:4px}.nmd .nmw{flex-basis:100%;min-height:0;padding-bottom:6px;font-size:13px}
 .nmi{width:18px;height:18px;fill:none;stroke:#9cc8f5;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.nml{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;background:rgba(9,30,72,.55);color:#fff}.nml:hover{background:rgba(9,30,72,.8)}.nml>*{flex:none}.nml>b{flex:0 1 auto}.nml>span{font:600 13.5px Barlow,sans-serif;color:#9cc8f5}.nml>.nms{width:28px;height:28px;object-fit:contain}.nml b{min-width:0;font:600 15px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nml strong{font:800 25px/1 "Barlow Condensed",sans-serif;white-space:nowrap}.nml svg{width:9px;height:14px;fill:none;stroke:#9cc8f5;stroke-width:2}.nml .pr-G{color:#4ade80}.nml .pr-M{color:#ff8a8a}.nml .pr-B{color:#cbd5e1}
+.nml{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;background:rgba(9,30,72,.55);color:#fff}.nml:hover{background:rgba(9,30,72,.8)}.nml>*{flex:none}.nml>b{flex:0 1 auto}.nml>span{font:600 13.5px Barlow,sans-serif;color:#9cc8f5}.nml>.nms{width:28px;height:28px;object-fit:contain}.nml b{min-width:0;font:600 15px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nml strong{font:600 15px Barlow,sans-serif;white-space:nowrap}.nml .trh{color:#f7c1d2;font-weight:600}.nmh em.pr-G{color:#4ade80}.nmh em.pr-M{color:#ff8a8a}.nmh em.pr-B{color:#cbd5e1}.nmgl{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font:400 14px Barlow,sans-serif;text-align:center}.nmgl i{font-style:normal;color:#9cc8f5}.nmd.tek{justify-content:center}.nml svg{width:9px;height:14px;fill:none;stroke:#9cc8f5;stroke-width:2}.nml .pr-G{color:#4ade80}.nml .pr-M{color:#ff8a8a}.nml .pr-B{color:#cbd5e1}
 @media (max-width:350px){.nml{gap:7px;padding:8px 12px}.nml b{font-size:14px}}
 .hact:not(:has(>:not([data-kpopen]))){display:none}
 .hbox{box-sizing:border-box}
@@ -1292,7 +1292,7 @@ main{padding:0}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-26T16:07";
+const GUNCELLEME="2026-12-26T16:08";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -2119,7 +2119,15 @@ const lvMin=()=>{const n=Date.now(),a=new Date(LIVE.t0).getTime(),b=LIVE.t2?new 
 {const md5=mdR;mdR=function(m){const h=md5(m);return lvOn(m)?h.replace('<span class="msc">vs</span>',`<span class="msc">${LIVE.hs} – ${LIVE.as}</span>`).replace('Maç henüz oynanmadı.',()=>`● CANLI · ${lvMin()} (yaklaşık)`):h}}
 // Sonraki maç kartı: üstte turnuva ve kalan süre, ortada saat ve gün, altta saha + takvim, en altta son maçın skoru
 {const h6=heroR,LA={E:'EfendiLig',B:'Bosphorus Futbol Ligi',K:'Bosphorus Kupası'},ic=d=>`<svg class="nmi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-heroR=function(){const m=nextM();if(!m||heroLast()){h6();return}
+// Maçtan sonraki ilk saatlerde aynı tasarımda sonuç kartı
+const sonR=(m,nx)=>{const el=document.getElementById('hero'),k=dK(m),x=MD[m.l+m.w],us=m.h===C?'H':'A',q=res(m),G=new Map(),nk=nx&&dK(nx),o=nx&&(nx.h===C?nx.a:nx.h);
+ if(x)for(const e of x.ev)if((e[0]==='g'||e[0]==='p')&&e[2]===us){if(!G.has(e[1]))G.set(e[1],[]);G.get(e[1]).push(e[5]!=null?e[5]+"'"+(e[0]==='p'?' (pen.)':''):e[0]==='p'?'(pen.)':'')}
+ if(!x)for(const [p,v] of Object.entries(m.p||{}))if(v.ev&&v.ev.g&&PL[p])G.set(PL[p].n,Array(v.ev.g).fill(''));
+ const gl=[...G].map(([n,a])=>{const t=a.filter(Boolean);return `<span>${n}${t.length?' <i>'+t.join(', ')+'</i>':a.length>1?` <i>(${a.length})</i>`:''}</span>`}).join(''),tk=n=>`<span class="nmt">${tlg(n,'nmg')}<b>${n.toLocaleUpperCase('tr')}</b></span>`;
+ el.innerHTML=`<div class="nmc"><div class="nmu" role="button" tabindex="0" data-m="${D.indexOf(m)}" title="Maç detayı"><span class="nmh">${lbA(m.l)}<span>${LA[m.l]||T[m.l].n}, ${m.l==='K'?`Maç ${m.w}`:wkL(m)}</span><em class="pr-${q.r}">${{G:'Galibiyet',B:'Beraberlik',M:'Mağlubiyet'}[q.r]}</em></span><span class="nmo">${tk(m.h)}<span class="nmz"><b>${m.hs} – ${m.as}</b><span>${k.d} ${AYF[k.mo]}</span><span class="g">${dLong(m).split(' ').slice(3).join(' ')}</span></span>${tk(m.a)}</span>${gl?`<span class="nmgl">${gl}</span>`:''}</div>
+ ${x&&x.v?`<div class="nmd tek"><a href="https://www.youtube.com/watch?v=${x.v}" target="_blank" rel="noopener"><span class="gzi"></span>Maçı izle</a></div>`:''}
+ ${nx?`<button type="button" class="nml" data-m="${D.indexOf(nx)}" title="Sonraki maçın detayı"><span>Sonraki maç</span>${tlg(o,'nms')}<b>${o}</b><strong class="trh">${nk.d} ${AYF[nk.mo]}${nk.t?' '+nx.t:''}</strong><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5L7 7l-5.5 5.5"/></svg></button>`:''}</div>`};
+heroR=function(){const m=nextM(),hl=heroLast();if(hl){sonR(hl,m);return}if(!m){h6();return}
  const el=document.getElementById('hero'),k=dK(m),bas=kalT(m),cn=lvOn(m),gn=dLong(m).split(' ').slice(3).join(' '),gun=`${k.d} ${AYF[k.mo]}`,w=wxOf(m),l=lastM(),x=l&&res(l),o=l&&(l.h===C?l.a:l.h);
  const tk=n=>{const q=rkOf(m.l,n);return `<span class="nmt">${tlg(n,'nmg')}<b>${n.toLocaleUpperCase('tr')}</b>${q?`<small title="${q.g||'Puan durumundaki sıra'}">${q.r}. sıra</small>`:''}</span>`};
  const cz=CZ.filter(c=>c.kalan>0&&czM(c).includes(m)),orta=cn?`${LIVE.hs} – ${LIVE.as}`:k.t?m.t:gun,sag=cn?`<em class="cn" title="Dakika yaklaşıktır">Canlı, ${lvMin()}</em>`:bas?`<em>${bas}</em>`:k.t?'<em>Maç başladı</em>':'';

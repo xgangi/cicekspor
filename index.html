@@ -1094,6 +1094,9 @@ main{padding:0}
 .fxs button[aria-pressed=true]{border-color:#f7c1d2;box-shadow:0 0 0 2px #f7c1d2}
 .fxs:has([aria-pressed=true]) [aria-pressed=false]{opacity:.45}
 .fxs button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* tek ay görünümünde ay adı hep aynı yerde: telefonda kendi satırında, daha genişte sabit genişlikte */
+@media (min-width:701px) and (max-width:1279px){.calh>h3{min-width:215px;box-sizing:border-box}}
+@media (max-width:700px){.calh .fxs{margin-left:auto}.calh>h3{order:1;flex:0 0 100%;margin:2px 0 0}.calh .calk{order:2}}@media (max-width:359px){.calh .fxs{margin-left:0}}
 .stb tr[data-rk]{cursor:pointer}
 .stb tbody tr[data-rk]:hover td{background:rgba(255,255,255,.13)}
 .stm{all:unset;cursor:pointer}
@@ -1312,7 +1315,7 @@ main{padding:0}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-26T17:16";
+const GUNCELLEME="2026-12-26T17:17";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}

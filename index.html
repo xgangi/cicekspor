@@ -495,8 +495,8 @@ header>.in{position:relative}
 .mde i{font-style:normal;color:#9cc8f5;margin-right:6px}
 .mde small{color:#9cc8f5}
 .giz{display:inline-flex;align-items:center;justify-content:center;min-height:28px;min-width:30px;margin-left:3px;padding:0;gap:4px;border-radius:99px;color:#fff;font:600 13px Barlow,sans-serif;text-decoration:none;white-space:nowrap;vertical-align:middle}
-.pgz{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:auto;flex:none;max-width:84px;justify-content:flex-end}.pgl .pgz .giz{color:#fff;margin:0;font-weight:600}.gzi{width:24px;height:24px;border-radius:50%;background:#fff;color:#c4302b;display:grid;place-items:center;font-size:11px;line-height:1;flex:none}
-.giz:hover .gzi{background:#fbd3e0}.giz:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pgz{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:auto;flex:none;max-width:84px;justify-content:flex-end}.pgl .pgz .giz{color:#fff;margin:0;font-weight:600}.gzi{color:#dc3a35;font-size:20px;line-height:1;flex:none}
+.giz:hover .gzi{color:#ff6b63}.giz:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .mdk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .mdt{background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px}
 .mdt h4{margin:0 0 4px;display:flex;justify-content:center;align-items:center;gap:8px;font:800 16px "Barlow Condensed",sans-serif}
@@ -1279,7 +1279,7 @@ main{padding:0}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-26T15:25";
+const GUNCELLEME="2026-12-26T15:28";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}

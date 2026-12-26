@@ -509,6 +509,7 @@ header>.in{position:relative}
 .mdx b{color:#9cc8f5;text-align:right}
 .mdx i{font-style:normal;color:#9cc8f5;font-size:12px}
 .oyl{all:unset;cursor:pointer}.oyl:hover,li[data-oyl]:hover .oyl{text-decoration:underline;text-underline-offset:3px}.oyl:focus-visible{outline:2px solid var(--pk);outline-offset:2px;border-radius:4px}li[data-oyl]{cursor:pointer}
+.mizl{display:flex;align-items:center;justify-content:center;gap:9px;min-height:40px;margin-top:14px;border-radius:10px;border:1px solid #2c5aa3;background:#173d7d;color:#fff;font:600 14.5px Barlow,sans-serif;text-decoration:none}.mizl:hover{background:#1d4a94}.mizl:focus-visible{outline:2px solid var(--pk);outline-offset:2px}
 .ytw{display:flex;gap:8px;align-items:stretch;margin-top:16px}
 .ytw .yt{flex:1;margin-top:0}
 .ytc{display:flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1px solid #c4302b;color:#ff8a85;text-decoration:none;font-size:13px;white-space:nowrap}
@@ -1055,7 +1056,7 @@ h1 span.hys{display:flex;flex-direction:column;align-items:center;width:max-cont
 .tso .g dd{color:#4ade80}.tso .b dd{color:#d3dae4}.tso .m dd{color:#f87171}
 .tkt{display:inline-flex;align-items:center;gap:5px}.tkt .kr{margin:0}
 .tsf{all:unset;cursor:pointer;display:flex;align-items:center;gap:5px;color:inherit;border-radius:6px;padding:2px 4px;margin:0 -4px}.tsf:hover{background:#1f4a8f}.tsf:focus-visible{outline:2px solid #fff}
-@media (max-width:899px){.tsk{width:auto}.tso{display:grid;grid-template-columns:1fr 1fr}.tso>div{justify-content:space-between;padding:0 10px;box-shadow:-1px -1px 0 #2c5aa3}.tso:not(.ts2)>div:last-child,.ts2>div:nth-child(-n+4){grid-column:1/-1}}
+@media (max-width:899px){.tsk{width:auto;display:grid;grid-template-columns:1fr 1fr}.tso{display:contents}.tso>div{justify-content:space-between;padding:0 10px;box-shadow:-1px -1px 0 #2c5aa3}.ts2>div:nth-child(n+5){order:1}.tso:not(.ts2)>div:last-child{order:2;grid-column:1/-1}.ts2>div:nth-child(-n+4){order:3;grid-column:1/-1}}
 .srt{display:grid;gap:3px}.srt>*{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 32px 32px;gap:6px;align-items:center;text-align:center;padding:6px 10px;border-radius:8px;font:500 14.5px/1.3 Barlow,sans-serif}.srt.k>*{grid-template-columns:minmax(0,1fr) 32px 32px 32px}.srt>*>:first-child{text-align:left}.srt>p{padding-top:0;padding-bottom:0;color:#9cc8f5;font-size:12.5px}.srt .jr{margin:0 auto;width:16px;height:16px}.srt>button{cursor:pointer;background:rgba(255,255,255,.05)}.srt>button:hover{background:rgba(255,255,255,.12)}.srt>button:focus-visible{outline:2px solid #f7c1d2}.srt em{font-style:normal;color:#a9c8ee}.srt b{font-weight:700}
 .kd ul.kcol{align-content:start}.tsa{all:unset;cursor:pointer;line-height:1.2;border-radius:4px}.tsa:hover{text-decoration:underline;text-underline-offset:3px}.tsa:focus-visible{outline:2px solid #f7c1d2;outline-offset:2px}
 #srd{width:min(520px,96vw)}#srd .rkm{margin-top:0}#srd .fxl{margin:0}.rkm.rka.srl li{grid-template-columns:78px 28px minmax(0,1fr) auto}.tsf i{font:600 18px/1 Barlow,sans-serif;color:#9cc8f5;margin-left:-1px}
@@ -1279,7 +1280,7 @@ main{padding:0}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-26T15:33";
+const GUNCELLEME="2026-12-26T15:38";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -1822,7 +1823,7 @@ function mdR(m){const us=m.h===C?'H':'A',x=MD[m.l+m.w],done=m.hs!=null,v=venOf(m
  ${!done?`<p class="mdn">${m.st?m.st+' · ':''}Maç henüz oynanmadı.</p>${calB(m,'ytc kcal')?`<div class="ytw">${calB(m,'ytc kcal')}</div>`:''}`:''}
  ${m.fix?'<p class="mdn">Bu maçın sonucu sitede henüz girilmedi; kadro bilgisi takımın bildirimine dayanıyor.</p>':''}
  ${x&&x.mvp?`<p class="mdm"><svg class="mvi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 1.5h4.2l2.3 7H8.8z" fill="#1d4ed8"/><path d="M17.5 1.5h-4.2l-2.3 7h4.2z" fill="#db2777"/><circle cx="12" cy="15" r="7.2" fill="#f5b301" stroke="#a16207" stroke-width="1.3"/><circle cx="12" cy="15" r="5" fill="none" stroke="#fde68a" stroke-width=".9"/><path d="M12 11.2l1.15 2.35 2.6.38-1.88 1.83.44 2.58L12 17.12l-2.31 1.22.44-2.58-1.88-1.83 2.6-.38z" fill="#fffbeb"/></svg> Maçın oyuncusu: <b>${x[us]&&[...x[us].xi,...x[us].sub].some(r=>r[1]===x.mvp)?oyB(x.mvp):x.mvp}</b></p>`:''}
- ${done?`<div class="ytw">${x&&x.v?`<a class="yt" href="https://www.youtube.com/watch?v=${x.v}" target="_blank" rel="noopener"><span class="ytp">▶</span><span><b>Maçın yayınını izle</b><small>YouTube · ${ytN(m.l)} kanalı</small></span></a>`:''}<a class="ytc" href="${YTC[m.l==='E'?'E':'B']}" target="_blank" rel="noopener" title="${ytN(m.l)} YouTube kanalı">${x&&x.v?'Kanal ↗':`▶ ${ytN(m.l)} YouTube kanalı ↗`}</a></div><div class="ytw"><button type="button" class="ytc kres" data-res="${D.indexOf(m)}">📸 Sonuç görseli oluştur</button></div>`:''}${evs?`<h5>Maç olayları</h5><ul class="mde">${evs}</ul>`:''}
+ ${done&&x&&x.v?`<a class="mizl" href="https://www.youtube.com/watch?v=${x.v}" target="_blank" rel="noopener" title="Maçın yayını, ${ytN(m.l)} YouTube kanalı"><span class="gzi"></span>Maçı izle</a>`:''}${evs?`<h5>Maç olayları</h5><ul class="mde">${evs}</ul>`:''}
  ${x?`<h5>Kadrolar</h5><div class="mdk">${team('H',m.h)}${team('A',m.a)}</div>`:own?`<h5>Kadro</h5><div class="mdk">${own}</div>`:''}
  `}
 // Maç detayında önceki/sonraki: bütün maçlar tarih sırasıyla; uçlarda başa ya da sona dönmez

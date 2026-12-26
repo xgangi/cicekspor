@@ -1330,7 +1330,7 @@ main{padding:0}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-26T17:48";
+const GUNCELLEME="2026-12-26T17:51";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -1665,7 +1665,9 @@ const YTC={E:'https://www.youtube.com/@EfendiLig',B:'https://www.youtube.com/@Bo
  <span class="hteams"><span class="ht"><span class="hlg">${tlg(m.h)}${hRk(m.l,m.h)}</span><span class="htn"><b>${m.h.toLocaleUpperCase('tr')}</b>${hFm(m.l,m.h)}</span></span><span class="vs">–</span><span class="ht"><span class="htn"><b>${m.a.toLocaleUpperCase('tr')}</b>${hFm(m.l,m.a)}</span><span class="hlg">${tlg(m.a)}${hRk(m.l,m.a)}</span></span></span>
  <span class="hmeta"><span>${dLong(m)}</span><span>${m.t}</span><span>${v||'Konum bilgisi girilmedi'}</span>${w?`<span>${w.t} · ${w.c}°C · yağış %${w.p} · rüzgâr ${w.r} km/sa</span>`:''}</span>
  </div>${liveOf(m)?`<a class="hlive" href="${YTC[m.l==='E'?'E':'B']}/live" target="_blank" rel="noopener"><span class="hdot"></span>CANLI · Maçın yayınını izle<small>${ytN(m.l)} YouTube kanalı</small></a>`:''}<div class="hact"><button type="button" class="hkp" data-kpopen><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/></svg>Kadro</button>${calB(m,'hkp')}</div>`}
-const liveOf=m=>{if(m.l==='H')return false;const k=dK(m);if(!k||!k.t)return false;const t0=new Date(k.s+'+03:00').getTime(),n=Date.now();return n>=t0-15*6e4&&n<=t0+80*6e4};setInterval(()=>{try{heroR();document.querySelectorAll('[data-kal]').forEach(e=>{e.textContent=kalT(D[+e.dataset.kal])||'Maç başladı'})}catch(e){}},60000);
+// hazırlık maçı: yayın yoktur, canlı yayın düğmesi çıkmaz; maç sürerken "Maç başladı", bitince "Sonuç bekleniyor"
+const hzT=m=>kalT(m)||(upc(m)?'Maç başladı':'Sonuç bekleniyor');
+const liveOf=m=>{if(m.l==='H')return false;const k=dK(m);if(!k||!k.t)return false;const t0=new Date(k.s+'+03:00').getTime(),n=Date.now();return n>=t0-15*6e4&&n<=t0+80*6e4};setInterval(()=>{try{heroR();document.querySelectorAll('[data-kal]').forEach(e=>{const m=D[+e.dataset.kal];e.textContent=m.l==='H'?hzT(m):kalT(m)||'Maç başladı'})}catch(e){}},60000);
 // telefonda başkan ve kaptanlar sayfanın altında: pembe çizgi ile son güncelleme arasında
 {const y=document.getElementById('yon'),ev=y.parentNode,sn=y.nextSibling,q=matchMedia('(max-width:600px)'),f=()=>{if(q.matches)document.querySelector('.alt .upd').before(y);else ev.insertBefore(y,sn)};q.addEventListener('change',f);f()}
 function yonR(){document.getElementById('yon').innerHTML=YON.map(([r,k])=>`<button type="button" class="yo" data-yo="${k}" title="Oyuncu detayı">${av(k,'yph')}<span class="yr">${r}</span><b>${PL[k].n}</b></button>`).join('')}
@@ -1703,7 +1705,7 @@ function lgRender(){
  const gr=(g,ad,L)=>{const o=lgO.has(g);return `<div class="lgg${o?' on':''}"><h2><button type="button" data-lgo="${g}" aria-expanded="${o}">${lim(g,'lggm')}${ad}</button></h2>${o?`<div class="lgks">${L.map(tile).join('')}</div>`:''}</div>${lgSel&&!lgW.matches&&L.includes(lgSel)?panel(lgSel):''}`};
  // Hazırlık kartı: puan durumu yok, yalnızca maçlar; önce sıradakiler, sonra oynananlar yeniden eskiye. Satıra basınca maç detayı
  const hzK=()=>{const o=lgO.has('H'),L=DS.filter(m=>m.l==='H'),Q=[...L.filter(m=>m.hs==null),...L.filter(m=>m.hs!=null).reverse()];
-  return `<div class="lgg hz${o?' on':''}"><h2><button type="button" data-lgo="H" aria-expanded="${o}"><img class="lggm" src="${CREST}" alt="">HAZIRLIK MAÇLARI</button></h2>${o?Q.length?`<ol class="hzl">${Q.map(m=>{const p=m.h===C?m.a:m.h,x=m.hs!=null&&res(m),k=!x&&kalT(m);return `<li data-m="${D.indexOf(m)}" role="button" tabindex="0" title="Maç detayı"><span class="hzd">${m.d.replace(/ \d{4}/,'')}</span>${tlg(p,'fxl')}<span class="hzn"><b>${p}</b>${k?`<small data-kal="${D.indexOf(m)}">${k}</small>`:''}</span><strong${x?` class="pr-${x.r}"`:''}>${x?`${m.hs} – ${m.as}`:m.st||m.t}</strong></li>`}).join('')}</ol>`:'<p class="hzb">Henüz hazırlık maçı yok.</p>':''}</div>`};
+  return `<div class="lgg hz${o?' on':''}"><h2><button type="button" data-lgo="H" aria-expanded="${o}"><img class="lggm" src="${CREST}" alt="">HAZIRLIK MAÇLARI</button></h2>${o?Q.length?`<ol class="hzl">${Q.map(m=>{const p=m.h===C?m.a:m.h,x=m.hs!=null&&res(m),k=!x&&hzT(m);return `<li data-m="${D.indexOf(m)}" role="button" tabindex="0" title="Maç detayı"><span class="hzd">${m.d.replace(/ \d{4}/,'')}</span>${tlg(p,'fxl')}<span class="hzn"><b>${p}</b>${k?`<small data-kal="${D.indexOf(m)}">${k}</small>`:''}</span><strong${x?` class="pr-${x.r}"`:''}>${x?`${m.hs} – ${m.as}`:m.st||m.t}</strong></li>`}).join('')}</ol>`:'<p class="hzb">Henüz hazırlık maçı yok.</p>':''}</div>`};
  document.getElementById('lg').innerHTML=`<div class="lggs">${gr('B','BOSPHORUS FUTBOL LİGİ',['B','K'])}${gr('E','EFENDİLİG',['E','EK'])}${hzK()}</div>${lgSel&&lgW.matches?panel(lgSel):''}`;
 }
 

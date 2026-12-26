@@ -1191,9 +1191,10 @@ main{padding:0}
 .nmt{display:grid;justify-items:center;gap:5px;min-width:0}.nmg{width:64px;height:64px;object-fit:contain}.nmg.ini{display:grid;place-items:center;border-radius:50%;background:#d3dae4;color:#0f2f66;font:800 22px Barlow,sans-serif}.nmt b{font:800 clamp(15px,5vw,19px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:.01em;overflow-wrap:anywhere}.nmt small{font:400 13px Barlow,sans-serif;color:#9cc8f5}
 .nmz b{display:block;font:800 clamp(36px,12vw,46px)/1 "Barlow Condensed",sans-serif;color:#f7c1d2;white-space:nowrap}.nmz span{display:block;margin-top:4px;font:600 15px Barlow,sans-serif}.nmz .g{margin-top:1px;font-weight:400;color:#cfe2fb}
 .nmu .hcz{text-align:center}
-.nmd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;margin:0 16px;padding:5px 0;border-top:1px solid #2c5aa3;color:#cfe2fb;font:400 14px Barlow,sans-serif}.nmd>span,.nmd a{display:flex;align-items:center;gap:7px;min-height:34px}.nmd a{color:#fff;font-weight:600;text-decoration:none}.nmd a:hover{text-decoration:underline;text-underline-offset:4px}.nmd a:focus-visible{outline:2px solid var(--pk);outline-offset:3px;border-radius:4px}.nmd .nmw{flex-basis:100%;min-height:0;padding-bottom:6px;font-size:13px}
+.nmd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;margin:0 16px;padding:5px 0;border-top:1px solid #2c5aa3;color:#cfe2fb;font:400 14px Barlow,sans-serif}.nmd>span,.nmd a{display:flex;align-items:center;gap:7px;min-height:34px}.nmd a{color:#fff;font-weight:600;text-decoration:none}.nmd a.nmy{color:#cfe2fb;font-weight:400}.nmd a:hover{text-decoration:underline;text-underline-offset:4px}.nmd a:focus-visible{outline:2px solid var(--pk);outline-offset:3px;border-radius:4px}.nmd .nmw{flex-basis:100%;min-height:0;padding-bottom:6px;font-size:13px}
 .nmi{width:18px;height:18px;fill:none;stroke:#9cc8f5;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.nml{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;background:rgba(9,30,72,.55);color:#fff}.nml:hover{background:rgba(9,30,72,.8)}.nml>span{font:600 13.5px Barlow,sans-serif;color:#9cc8f5}.nml>.nms{width:28px;height:28px;object-fit:contain}.nml b{font:600 15px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nml strong{font:800 25px/1 "Barlow Condensed",sans-serif;white-space:nowrap}.nml svg{width:9px;height:14px;fill:none;stroke:#9cc8f5;stroke-width:2}.nml .pr-G{color:#4ade80}.nml .pr-M{color:#ff8a8a}.nml .pr-B{color:#cbd5e1}
+.nml{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;background:rgba(9,30,72,.55);color:#fff}.nml:hover{background:rgba(9,30,72,.8)}.nml>*{flex:none}.nml>b{flex:0 1 auto}.nml>span{font:600 13.5px Barlow,sans-serif;color:#9cc8f5}.nml>.nms{width:28px;height:28px;object-fit:contain}.nml b{min-width:0;font:600 15px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nml strong{font:800 25px/1 "Barlow Condensed",sans-serif;white-space:nowrap}.nml svg{width:9px;height:14px;fill:none;stroke:#9cc8f5;stroke-width:2}.nml .pr-G{color:#4ade80}.nml .pr-M{color:#ff8a8a}.nml .pr-B{color:#cbd5e1}
+@media (max-width:350px){.nml{gap:7px;padding:8px 12px}.nml b{font-size:14px}}
 .hact:not(:has(>:not([data-kpopen]))){display:none}
 .hbox{box-sizing:border-box}
 .hsu{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
@@ -1291,7 +1292,7 @@ main{padding:0}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-26T16:02";
+const GUNCELLEME="2026-12-26T16:07";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -1379,7 +1380,7 @@ const D=[
 {l:"E",w:14,bay:1,d:"25–27 Oca 2027"},
 {l:"B",w:15,bay:1,d:"27–30 Oca 2027"},
 {l:"E",w:15,d:"2 Şub 2027 Sal",t:"22:00",h:C,a:"Calypso 33"},
-{l:"K",w:3,d:"4 Şub 2027 Per",t:"24:00",h:C,a:"Nonni"},
+{l:"K",w:3,d:"5 Şub 2027 Cum",t:"00:00",h:C,a:"Nonni"},
 {l:"K",w:4,d:"5 Mar 2027 Cum",t:"23:00",h:C,a:"Tiki Taka"}
 ];
 const AY=[["Eyl","Eylül"],["Eki","Ekim"],["Kas","Kasım"],["Ara","Aralık"],["Oca","Ocak"],["Şub","Şubat"],["Mar","Mart"]];
@@ -2123,8 +2124,8 @@ heroR=function(){const m=nextM();if(!m||heroLast()){h6();return}
  const tk=n=>{const q=rkOf(m.l,n);return `<span class="nmt">${tlg(n,'nmg')}<b>${n.toLocaleUpperCase('tr')}</b>${q?`<small title="${q.g||'Puan durumundaki sıra'}">${q.r}. sıra</small>`:''}</span>`};
  const cz=CZ.filter(c=>c.kalan>0&&czM(c).includes(m)),orta=cn?`${LIVE.hs} – ${LIVE.as}`:k.t?m.t:gun,sag=cn?`<em class="cn" title="Dakika yaklaşıktır">Canlı, ${lvMin()}</em>`:bas?`<em>${bas}</em>`:k.t?'<em>Maç başladı</em>':'';
  el.innerHTML=`<div class="nmc"><div class="nmu" role="button" tabindex="0" data-m="${D.indexOf(m)}" title="Sonraki maçın detayı"><span class="nmh">${lbA(m.l)}<span>${LA[m.l]||T[m.l].n}, ${m.l==='K'?`Maç ${m.w}`:wkL(m)}</span>${sag}</span><span class="nmo">${tk(m.h)}<span class="nmz"><b>${orta}</b>${k.t||cn?`<span>${gun}</span>`:''}<span class="g">${gn}</span></span>${tk(m.a)}</span>${cz.length?`<span class="hcz">Oynayamayacak: ${cz.map(c=>`${c.n} (${c.tur.replace(' cezası','')})`).join(', ')}</span>`:''}</div>
- <div class="nmd"><span>${ic('<path d="M12 21.5s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.6"/>')}${venOf(m)||'Saha belli değil'}</span>${bas&&gcal(m)?`<a href="${isIOS?acal(m):gcal(m)}" target="_blank" rel="noopener">${ic('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M12 12.6v5M9.5 15.1h5"/>')}Takvime ekle</a>`:''}${w?`<span class="nmw">${w.t}, ${w.c}°C, yağış %${w.p}, rüzgâr ${w.r} km/sa</span>`:''}</div>
- ${l?`<button type="button" class="nml" data-m="${D.indexOf(l)}" title="Son maçın detayı" aria-label="Son maç: ${o} ${x.me} – ${x.op}"><span>Son düdük</span>${tlg(o,'nms')}<b>${o}</b><strong class="pr-${x.r}">${x.me} – ${x.op}</strong><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5L7 7l-5.5 5.5"/></svg></button>`:''}</div>${liveOf(m)?`<a class="hlive" href="${YTC[m.l==='E'?'E':'B']}/live" target="_blank" rel="noopener"><span class="hdot"></span>CANLI · Maçın yayınını izle<small>${ytN(m.l)} YouTube kanalı</small></a>`:''}${bas?`<div class="hact"><button type="button" class="hkp" data-kpopen>Kadro</button></div>`:''}`}}
+ <div class="nmd"><a class="nmy" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venOf(m)===SAHA?'Selimiye Stadı, Kavak İskele Cd., Üsküdar, İstanbul':venOf(m)+', İstanbul')}${venOf(m)===SAHA?'&query_place_id=ChIJhXxr5zy4yhQR4X9H2imB_8M':''}" target="_blank" rel="noopener" title="Haritada aç">${ic('<path d="M12 21.5s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.6"/>')}${venOf(m)}</a>${bas&&gcal(m)?`<a href="${isIOS?acal(m):gcal(m)}" target="_blank" rel="noopener">${ic('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M12 12.6v5M9.5 15.1h5"/>')}Takvime ekle</a>`:''}${w?`<span class="nmw">${w.t}, ${w.c}°C, yağış %${w.p}, rüzgâr ${w.r} km/sa</span>`:''}</div>
+ ${l?`<button type="button" class="nml" data-m="${D.indexOf(l)}" title="Son maçın detayı" aria-label="Son maç: ${o} ${x.me} – ${x.op}"><span>Önceki maç</span>${tlg(o,'nms')}<b>${o}</b><strong class="pr-${x.r}">${x.me} – ${x.op}</strong><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5L7 7l-5.5 5.5"/></svg></button>`:''}</div>${liveOf(m)?`<a class="hlive" href="${YTC[m.l==='E'?'E':'B']}/live" target="_blank" rel="noopener"><span class="hdot"></span>CANLI · Maçın yayınını izle<small>${ytN(m.l)} YouTube kanalı</small></a>`:''}${bas?`<div class="hact"><button type="button" class="hkp" data-kpopen>Kadro</button></div>`:''}`}}
 lgRender();kdRender();heroR();yonR();fxRender();bdRender();kpInit();
 head();draw();
 }

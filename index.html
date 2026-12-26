@@ -141,7 +141,7 @@ details.lgc>summary.lgs:focus-visible{outline:2px solid #9cc8f5;border-radius:6p
 .kd li.tk{color:#fbd3e0;font-weight:600}
 .nx{list-style:none;margin:8px 0 0;padding:0;color:#fbd3e0;display:grid;gap:6px;counter-reset:n}
 .nx li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;font-size:14px;counter-increment:n}
-.nx li::before{content:counter(n);grid-row:span 2;width:22px;height:22px;border-radius:50%;background:#4f9be6;color:#fff;display:grid;place-items:center;font:800 13px "Barlow Condensed",sans-serif}
+.nx li::before{content:counter(n);grid-row:span 2;width:22px;height:22px;color:#9cc8f5;display:grid;place-items:center;font:400 14px Barlow,sans-serif;font-variant-numeric:tabular-nums}
 .nx li[data-w]::before{content:attr(data-w)}
 .nx li.byw{opacity:.65;font-style:italic}
 .nd{color:#f7c1d2;font-weight:600}
@@ -303,7 +303,7 @@ header>.in{position:relative}
 @media (max-width:480px){
   .nx.pm li{grid-template-columns:22px 10px 66px minmax(0,1fr) auto minmax(0,1fr);gap:0 5px;font-size:13px}
 }
-.stb:not(.srt) tr.plo td{border-bottom:2px solid #4f7fc4}
+.stb:not(.srp) tr.plo td{box-shadow:inset 0 -2px 0 #4f7fc4}
 .stb th.fmc,.stb td.fmc{text-align:center!important;border-left:1px solid #4f7fc4;border-right:1px solid #4f7fc4;padding:3px 8px!important;white-space:nowrap;width:1%}
 .stb td.fmc+td,.stb th.fmc+th{padding-left:6px}
 .stb.stf th:nth-child(2),.stb.stf td:nth-child(2){width:1%;white-space:nowrap;padding-right:12px}
@@ -1167,7 +1167,8 @@ main{padding:0}
 .stb.stf th.kc,.stb.stf td.kc{text-align:center;padding-left:5px;padding-right:5px}.stb td.k0v{color:rgba(255,255,255,.4)}
 #lgp .stb.stg th:nth-child(1){width:20px!important}#lgp .stb.stg th.fmc{width:46px!important}#lgp .stb.stg th:nth-child(n+4){width:25px!important;padding-left:2px;padding-right:2px}#lgp .stb.stg td:nth-child(n+4){padding-left:1px;padding-right:1px}#lgp .stb.stg th:nth-child(10){width:32px!important}#lgp .stb.stg th:last-child{width:32px!important}#lgp .lgb{margin-top:0}#lgp .lgs h2{margin-bottom:0}
 @media (min-width:960px){.lgcols{grid-template-columns:repeat(2,minmax(0,1fr))}
-#lgp .nx{gap:4px;margin-top:4px}#lgp .nx li{font-size:13px;padding-top:2px;padding-bottom:2px}#lgp .nx li::before{width:19px;height:19px;font-size:11.5px}}
+#lgp .nx{gap:4px;margin-top:4px}#lgp .nx li{font-size:13px;padding-top:2px;padding-bottom:2px}#lgp .nx li::before{width:19px;height:19px;font-size:11.5px}
+#lgp .lgcols .stb{margin-top:6px}#lgp .lgcols .stb th,#lgp .lgcols .stb td{height:26px;box-sizing:border-box;padding-top:0;padding-bottom:0}#lgp .lgcols .nx{gap:0;margin-top:32px}#lgp .lgcols:has(.sg) .nx{margin-top:60px}#lgp .lgcols .nx li{box-sizing:border-box;height:26px;padding-top:0;padding-bottom:0;border-radius:0;border-bottom:1px solid rgba(44,90,163,.5)}}
 @media (min-width:960px) and (max-width:1280px){.lgcols{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}}
 /* Telefonda puan durumu: Kısa (O, AV, P) · Form · Tam (O, G, B, M, AG, YG, P; varsayılan). Kutunun sağ üstünde kulakçık */
 .pdg{display:none}
@@ -1292,7 +1293,7 @@ main{padding:0}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-26T16:08";
+const GUNCELLEME="2026-12-26T16:10";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -1719,7 +1720,7 @@ function draw(){
 }
 const grp=(el,attr,fn)=>{const bs=[...el.querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr]);draw()}))};
 {const bs=[...pf.querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';bs.forEach(x=>x.setAttribute('aria-pressed',on&&x===b));cp=on?b.dataset.p:'all';draw()}))}
-document.getElementById('lg').addEventListener('click',e=>{const th=e.target.closest('.stb th');if(th){const tb=th.closest('table'),ths=[...th.parentNode.children],ci=ths.indexOf(th),body=tb.tBodies[0];if(ci===0)return;const cur=th.dataset.d,d=cur?(cur==='-1'?1:-1):(ci===1?1:-1);ths.forEach(x=>{delete x.dataset.d;x.classList.remove('on')});th.dataset.d=d;th.classList.add('on');const val=tr=>{const t=tr.children[ci].textContent.trim();return ci===1?t:th.classList.contains('fmc')?[...t.replace(/\s/g,'')].reduce((a,c)=>a+(c==='G'?3:c==='B'?1:0),0):parseFloat(t.replace('+',''))};[...body.rows].sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='string'?x.localeCompare(y,'tr'):x-y)*d||a.dataset.r-b.dataset.r}).forEach(r=>body.appendChild(r));const R=[...body.rows];R.forEach((r,n)=>r.children[0].textContent=n+1);tb.classList.toggle('srt',R.some((r,n)=>+r.dataset.r!==n+1));return}const pg=e.target.closest('[data-pdg]');if(pg){pdG=pg.dataset.pdg;document.getElementById('lgp').dataset.pd=pdG;document.querySelectorAll('#lgp [data-pdg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pdg===pdG));return}const lk=e.target.closest('[data-lk]'),lx=e.target.closest('[data-lkx]');if(lk||lx){const p=lgSel;lgSel=lx||lk.dataset.lk===p?null:lk.dataset.lk;lgRender();const b=document.querySelector(`#lg [data-lk="${lgSel||p}"]`);b.focus({preventScroll:true});if(lgSel){const d=document.getElementById('lgp');if(d.getBoundingClientRect().top>innerHeight*.55)d.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else if(lx)b.scrollIntoView({block:'nearest'});return}const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();sel=g.dataset.go;pk=NK[sel]||null;cl='all';setOyn();head();pick();draw();oyAc()});
+document.getElementById('lg').addEventListener('click',e=>{const th=e.target.closest('.stb th');if(th){const tb=th.closest('table'),ths=[...th.parentNode.children],ci=ths.indexOf(th),body=tb.tBodies[0];if(ci===0)return;const cur=th.dataset.d,d=cur?(cur==='-1'?1:-1):(ci===1?1:-1);ths.forEach(x=>{delete x.dataset.d;x.classList.remove('on')});th.dataset.d=d;th.classList.add('on');const val=tr=>{const t=tr.children[ci].textContent.trim();return ci===1?t:th.classList.contains('fmc')?[...t.replace(/\s/g,'')].reduce((a,c)=>a+(c==='G'?3:c==='B'?1:0),0):parseFloat(t.replace('+',''))};[...body.rows].sort((a,b)=>{const x=val(a),y=val(b);return (typeof x==='string'?x.localeCompare(y,'tr'):x-y)*d||a.dataset.r-b.dataset.r}).forEach(r=>body.appendChild(r));const R=[...body.rows];R.forEach((r,n)=>r.children[0].textContent=n+1);tb.classList.toggle('srp',R.some((r,n)=>+r.dataset.r!==n+1));return}const pg=e.target.closest('[data-pdg]');if(pg){pdG=pg.dataset.pdg;document.getElementById('lgp').dataset.pd=pdG;document.querySelectorAll('#lgp [data-pdg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pdg===pdG));return}const lk=e.target.closest('[data-lk]'),lx=e.target.closest('[data-lkx]');if(lk||lx){const p=lgSel;lgSel=lx||lk.dataset.lk===p?null:lk.dataset.lk;lgRender();const b=document.querySelector(`#lg [data-lk="${lgSel||p}"]`);b.focus({preventScroll:true});if(lgSel){const d=document.getElementById('lgp');if(d.getBoundingClientRect().top>innerHeight*.55)d.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else if(lx)b.scrollIntoView({block:'nearest'});return}const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();sel=g.dataset.go;pk=NK[sel]||null;cl='all';setOyn();head();pick();draw();oyAc()});
 // Puan durumu ile maç listesi arasında aynı takımı parlat
 {const lg=document.getElementById('lg');let cur=null;const hl=t=>{if(t===cur)return;cur=t;lg.querySelectorAll('.hlt').forEach(x=>x.classList.remove('hlt'));if(t)lg.querySelectorAll('#lgp [data-t]').forEach(x=>{if(x.dataset.t===t)x.classList.add('hlt')})};const of=e=>{const x=e.target.closest&&e.target.closest('#lgp [data-t]');return x&&x.dataset.t!==C?x.dataset.t:null};
 lg.addEventListener('pointerover',e=>{if(e.pointerType!=='touch')hl(of(e))});lg.addEventListener('pointerleave',()=>hl(null));lg.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hl(of(e))});lg.addEventListener('focusout',()=>hl(null))}

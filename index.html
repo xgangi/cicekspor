@@ -1112,12 +1112,11 @@ main{padding:0}
 #oyd .pnv{margin:0;padding:0;border:0}
 #oyd .pc{margin:12px 0 0;padding:0;background:none!important;border:0!important;box-shadow:none!important}
 #oyd .ptab{margin-top:0;border-top:0}
-#oyd .oys{margin-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-#oyd .oys button{min-height:40px;padding:0 20px;font-size:15px}
+#oyd #oyh{padding-bottom:12px;border-bottom:1px solid var(--line)}#oyd #oym{margin-top:0}#oyd .ptab+#oym{border-top:0}#oyd #oym .kl2{margin-top:2px}#oyd #oym .ayb:first-child{margin-top:14px}#oyd .oya>summary{justify-content:center;padding:0}#oyd .oya>summary::after{margin-right:-17px}#oyd .sum:empty{display:none}#oyd .sum{color:#cfe2fb;font-weight:400;min-height:0}
 #oyd .pt[data-cl]:hover{background:rgba(255,255,255,.06)}#oyd .pt:focus-visible{outline:2px solid var(--pk)}
 #oyd .pgs{color:#f7c1d2}
 #oyd .pr-G{color:#4ade80}#oyd .pr-M{color:#ff8a8a}#oyd .pr-B{color:#cbd5e1}
-#oyd .bar{margin:12px 0 0;justify-content:flex-start}#oyd #pf{display:none}#oyd .bar:not(:has(#ofl)){display:none}#oyd .flt button[aria-pressed=true]{background:#f7c1d2;color:#0f2f66;border-color:#f7c1d2;box-shadow:none}
+#oyd .bar{display:none}#oyd .flt button[aria-pressed=true]{background:#f7c1d2;color:#0f2f66;border-color:#f7c1d2;box-shadow:none}
 #oyd .row{background:rgba(255,255,255,.04)}#oyd .row.oyn{background:rgba(111,168,232,.24);border-color:#6fa8e8}#oyd .row.kyd{background:rgba(190,198,210,.24);border-color:#a3acb9}
 #oyd .row[data-m]:hover{filter:brightness(1.12)}
 #oyd .tag.i{background:#0b2450}#oyd .tag.k{background:#6b7280}
@@ -1235,11 +1234,14 @@ main{padding:0}
 @media (min-width:700px){.mk2:not(.tk)>.mks+.mks{position:relative}.mk2:not(.tk)>.mks+.mks::before{content:"";position:absolute;left:-14.5px;top:0;bottom:0;width:1px;background:#4f7fc4}}
 #mdl .h2h li[data-m]{position:relative;cursor:pointer}#mdl .h2h li[data-m]:hover{background:rgba(255,255,255,.08)}#mdl .h2h li[data-m]:focus-visible{outline:2px solid #f7c1d2;outline-offset:-2px}#mdl .h2h li[data-m]::after{content:"";position:absolute;right:6px;top:50%;width:7px;height:7px;margin-top:-4px;border:solid #9cc8f5;border-width:1.8px 1.8px 0 0;transform:rotate(45deg)}
 /* Telefon hizalamaları (Gökhan, 27 Aralık 2026): oyuncu penceresinin üstü ortalı */
-@media (max-width:600px){#oyd .pctop{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:10px}#oyd .pctop>div{min-width:0;max-width:100%}#oyd .pph{width:76px;height:76px;font-size:28px}#oyd .pn{font-size:24px}#oyd .pctop .plf{justify-content:center}#oyd .ptot{justify-content:center}#oyd .ptot span:last-child{margin-right:0}#oyd .oys{justify-content:center}#oyd .oys button{flex:0 0 92px;justify-content:center;text-align:center}#oyd .oys button{position:relative;min-height:32px;height:32px;padding:0 12px;font-size:14px}#oyd .oys button::after{content:"";position:absolute;inset:-6px -2px}#oyd .bdbadge{text-align:center}
+@media (max-width:600px){#oyd .pctop{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:10px}#oyd .pctop>div{min-width:0;max-width:100%}#oyd .pph{width:76px;height:76px;font-size:28px}#oyd .pn{font-size:24px}#oyd .pctop .plf{justify-content:center}#oyd .ptot{justify-content:center}#oyd .ptot span:last-child{margin-right:0}#oyd .bdbadge{text-align:center}
 #oyd .pnv{gap:10px}#oyd .pnv button{gap:6px}
 #oyd .pt>:nth-child(3){padding-left:30px}#oyd .pt>:nth-child(4):empty,#oyd .pt>.pmv:empty{display:none}#oyd .pt>.pmv{grid-column:2;justify-self:start}
-#oyd .mad{display:block}#oyd .bar{gap:8px;justify-content:center}#oyd .row .dt{gap:6px;font-size:13px}#oyd .row .dt span{white-space:nowrap}#lgp .nx li::before{justify-items:start}#oyd .kl2{justify-content:center}
+#oyd .mad{display:block}#oyd .row .dt{gap:6px;font-size:13px}#oyd .row .dt span{white-space:nowrap}#lgp .nx li::before{justify-items:start}#oyd .kl2{justify-content:center}
 summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
+/* Oyuncu özetinin görüntüsü: yalnızca telefonda (dokunmatik ve dar ekran) */
+.oyf{display:none}
+@media (max-width:600px) and (pointer:coarse){#oyd .oyf{all:unset;cursor:pointer;position:relative;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1)}.oyf svg{width:20px;height:20px;fill:none;stroke:#cfe2fb;stroke-width:1.8;stroke-linejoin:round}#oyd .oyf::after{content:"";position:absolute;inset:-5px}#oyd .oyf:focus-visible{outline:2px solid var(--pk)}#kpd[data-oyg] .kpim{max-height:62vh;width:auto;max-width:100%;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -1315,9 +1317,8 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 <dialog id="rkd" class="mdl" aria-label="Rakip detayı"><div class="mdw" id="rkb"></div></dialog>
 <dialog id="oyd" class="mdl" aria-label="Oyuncu detayı"><div class="mdw"><div class="oyu"><div id="oyn"></div><button type="button" class="mdx-c" data-oyx aria-label="Kapat">✕</button></div>
 <div id="oyh"></div>
-<div class="tst oys" role="tablist"><button type="button" role="tab" data-oys="o" aria-controls="oyo">Özet</button><button type="button" role="tab" data-oys="m" aria-controls="oym">Maçlar</button></div>
-<div id="oyo" role="tabpanel"><div class="pc" id="pc"></div></div>
-<div id="oym" role="tabpanel" hidden><div class="bar pl"><div class="flt" id="pf"></div></div><p class="sum" id="sum"></p><div class="key kl2"><span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 2 6.3l2.2 4.6L6.5 10v11.5h11V10l2.3.9L22 6.3 16 2.5c-.8 1.6-2.2 2.4-4 2.4s-3.2-.8-4-2.4z" fill="currentColor"/></svg> İlk 11</span><span><svg class="ok out" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 13.5.5 7H4V.5h4V7h3.5z" fill="currentColor"/></svg> Çıktı</span><span><svg class="ok in" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 .5 11.5 7H8v6.5H4V7H.5z" fill="currentColor"/></svg> Girdi</span><span><svg class="ik kb" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 2 6.3l2.2 4.6L6.5 10v11.5h11V10l2.3.9L22 6.3 16 2.5c-.8 1.6-2.2 2.4-4 2.4s-3.2-.8-4-2.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Oynamadı</span></div><div id="list"></div></div></div></dialog>
+<div id="oyo"><div class="pc" id="pc"></div>
+<details class="oya" id="oym" data-oya="l"><summary>Maçlar</summary><div class="bar pl"><div class="flt" id="pf"></div></div><p class="sum" id="sum"></p><div class="key kl2"><span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 2 6.3l2.2 4.6L6.5 10v11.5h11V10l2.3.9L22 6.3 16 2.5c-.8 1.6-2.2 2.4-4 2.4s-3.2-.8-4-2.4z" fill="currentColor"/></svg> İlk 11</span><span><svg class="ok out" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 13.5.5 7H4V.5h4V7h3.5z" fill="currentColor"/></svg> Çıktı</span><span><svg class="ok in" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 .5 11.5 7H8v6.5H4V7H.5z" fill="currentColor"/></svg> Girdi</span><span><svg class="ik kb" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 2 6.3l2.2 4.6L6.5 10v11.5h11V10l2.3.9L22 6.3 16 2.5c-.8 1.6-2.2 2.4-4 2.4s-3.2-.8-4-2.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Oynamadı</span></div><div id="list"></div></details></div></div></dialog>
 <dialog id="mdl" class="mdl" aria-label="Maç detayı"></dialog>
 </div></main>
 <footer class="alt"><div class="in"><p class="upd"><span id="upd"></span> <span class="hvk">| Hava tahmini: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span></p></div></footer>
@@ -1325,7 +1326,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-27T01:56";
+const GUNCELLEME="2026-12-27T02:12";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -1834,10 +1835,8 @@ function pick(){let L=psSort==='no'?[...rost()].sort((a,b)=>a[0]-b[0]||a[1].loca
  ps.querySelectorAll('button[data-n]').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.n;pk=NK[sel]||null;cl='all';setOyn();head();pick();draw();oyAc()}));}
 pick();
 // Oyuncu penceresi: üstte ad ve toplamlar, altında Özet / Maçlar sekmeleri
-let oyS='o';
-const oySek=k=>{oyS=k;document.querySelectorAll('[data-oys]').forEach(b=>{const on=b.dataset.oys===k;b.setAttribute('aria-pressed',on);b.setAttribute('aria-selected',on)});document.getElementById('oyo').hidden=k!=='o';document.getElementById('oym').hidden=k!=='m'};
-const oyAc=()=>{const d=document.getElementById('oyd');oySek('o');if(!d.open)d.showModal();d.scrollTop=0};
-{const d=document.getElementById('oyd');d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-oyx]')){d.close();return}const t=e.target.closest('[data-oys]');if(t){oySek(t.dataset.oys);return}const f=e.target.closest('[data-ocl]');if(f){const l=f.dataset.ocl;cl=cl===l?'all':l;head();draw();d.querySelector(`[data-ocl="${l}"]`).focus({preventScroll:true})}})}
+const oyAc=()=>{const d=document.getElementById('oyd');if(!d.open)d.showModal();d.scrollTop=0};
+{const d=document.getElementById('oyd');d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-oyx]')){d.close();return}})}
 pf.innerHTML=P.map(([k,n])=>`<button data-p="${k}" aria-pressed="false">${n}</button>`).join('');
 const okP=m=>cp==='all'||(cp==='kad'?(st(m)&&['i','y','k'].includes(st(m).s)):(st(m)&&st(m).s===cp));
 const GT={i:"İlk 11",y:"Sonradan girdi",u:"Kadro bilgisi yok"};
@@ -1853,12 +1852,12 @@ const girCik=(m,q,n=PL[pk].n)=>{const x=MD[m.l+m.w],sd=m.h===C?'H':'A',mn=q.mn,T
  const g=T.find(e=>e[0]==='in');return g?[['out',mn-(60-g[1])],g]:mn<60?[['out',mn]]:[]};
 const roleE=(q,m)=>{if(q.s==='k')return [IK.k,'Oynamadı'];const T=girCik(m,q),b=q.s==='i'?"İlk 11'de başladı":'Yedek başladı';if(!T.length)return [q.s==='i'?IK.i:IK.in,b];return [T.map(([y,d])=>`${IK[y]}${d}'`).join(' '),b+T.map(([y,d])=>`, ${d}. dakikada ${y==='in'?'girdi':'çıktı'}`).join('')]};
 function draw(){
- {const ns=!sel;['list','sum'].forEach(id=>document.getElementById(id).hidden=ns);document.querySelector('.kl2').hidden=ns;{const o=document.getElementById('ofl');if(o)o.remove();const L=sel?lgOf(sel).flatMap(l=>l==='B'?['B','K']:[l]):[];if(L.length>1)document.getElementById('pf').insertAdjacentHTML('afterend',`<div class="fxs" id="ofl" role="group" aria-label="Lig ve kupaya göre süz">${L.map(l=>`<button type="button" data-ocl="${l}" aria-pressed="${cl===l}" aria-label="${T[l].n}">${lbA(l)}</button>`).join('')}</div>`)}if(ns){document.getElementById('list').innerHTML='';return}}
+ {const ns=!sel;['list','sum'].forEach(id=>document.getElementById(id).hidden=ns);document.querySelector('.kl2').hidden=ns;if(ns){document.getElementById('list').innerHTML='';return}}
  const LGp=lgOf(sel);const rows=DR.filter(m=>!m.bay&&m.hs!=null&&LGp.includes(m.l==='E'?'E':'B')&&(cl==='all'||m.l===cl)&&(cp==='all'||!m.bay)&&okP(m)&&(cm==='all'||mon(m)===cm)&&(cs==='all'||(!m.bay&&(cs==='done'?m.hs!=null:m.hs==null))));
  const pr=rows.filter(played),tot=pr.reduce((a,m)=>a+(st(m).mn||0),0);
  const pl=rows.filter(m=>m.hs!=null),rr={G:0,B:0,M:0};pl.forEach(m=>rr[res(m).r]++);
  const mc=rows.filter(m=>!m.bay).length;
- document.getElementById('sum').textContent=!rows.length?'Bu seçimde maç yok.':'';
+ document.getElementById('sum').textContent=!rows.length?'Bu seçimde maç yok.':'';document.getElementById('oym').hidden=!rows.length&&cl==='all';document.querySelector('.kl2').hidden=!rows.length;
  // Aylara göre gruplu, yeniden eskiye; solda gün ve saat, hafta numarası lig etiketinin yanında
  const ayK=m=>{const k=dK(m);return k?`${AYF[k.mo]} ${k.y}`:'Tarihi belli değil'},ayN={};rows.forEach(m=>{const a=ayK(m);ayN[a]=(ayN[a]||0)+(m.bay?0:1)});let ayS='';
  const gun=m=>{const k=dK(m),g=(m.d.match(/(Pzt|Sal|Çar|Per|Cum|Cmt|Paz)$/)||[])[1];return `<div class="wk">${k?k.d:'–'}${g?`<small>${GUN[g]}</small>`:''}${k&&k.t?`<small class="sa">${k.t}</small>`:''}</div>`};
@@ -2289,6 +2288,41 @@ const czAdd=()=>{const m=nextM();if(!m)return;const L=CZ.filter(c=>c.kalan>0&&cz
 const cdTxt=el=>{el.textContent=(kalT(D[+el.dataset.k])||'Maç başladı')};
 const cdAdd=()=>{const m=nextM(),k=m&&dK(m);if(!k||!k.t)return;const t0=new Date(k.s);if(t0-new Date()<=0)return;const el=document.querySelector('#hero .hbox');if(!el)return;const s=document.createElement('span');s.className='hcd';s.dataset.k=D.indexOf(m);s.setAttribute('aria-live','off');cdTxt(s);el.insertBefore(s,el.querySelector('.hteams'));if(!window._cdI)window._cdI=setInterval(()=>document.querySelectorAll('.hcd[data-k]').forEach(cdTxt),1000)};
 document.addEventListener('click',e=>{if(!e.target.closest('[data-kpa="last"]'))return;const l=kpL(),pl=DS.filter(m=>m.l!=='H'&&(l==='E'?m.l==='E':m.l!=='E')&&m.hs!=null&&!m.bay),m=pl[pl.length-1];if(!m)return;const x=MD[m.l+m.w],sd=m.h===C?'H':'A';let xi=[],sb=[];if(x&&x[sd]){xi=x[sd].xi.map(r=>r[1]);sb=x[sd].sub.map(r=>r[1])}else if(m.p){for(const [k,q] of Object.entries(m.p))if(PL[k])(q.s==='i'?xi:sb).push(PL[k].n)}const ok=n=>KD[l].some(r=>r[1]===n)&&!AYR.has(n);xi=xi.filter(ok);sb=sb.filter(ok);const pos=n=>(KD[l].find(r=>r[1]===n)||[])[2];const S=Array(11).fill(null),used=new Set();KPS.forEach((s,i)=>{const n=xi.find(n=>!used.has(n)&&pos(n)===s[3]);if(n){S[i]=n;used.add(n)}});KPS.forEach((s,i)=>{if(S[i])return;const n=xi.find(n=>!used.has(n));if(n){S[i]=n;used.add(n)}});KP.s[l]=S;KP.y[l]=sb.filter(n=>!used.has(n)).slice(0,7);kpSave();kpRender()});
+// Oyuncu özetinin görüntüsü (telefon): ekrandaki kutu, yazı ve ikonların yerleri okunup tuvale çizilir, kütüphane yok
+const ozetG=async()=>{const A=document.getElementById('oyh'),LG=document.querySelector('#pc>.ptab'),MV=document.querySelector('#pc>[data-oya=m]'),acik=MV&&MV.open,P=20,N=n=>parseFloat(n)||0;
+ if(document.fonts)await document.fonts.ready;if(MV)MV.open=true;try{
+ const ra=A.getBoundingClientRect(),rl=LG&&LG.getBoundingClientRect(),rm=MV&&MV.getBoundingClientRect(),W=ra.width+2*P+(rm?ra.width+2*P:0),AT='.oyf,.ptot',bos=k=>{const n=k.nextElementSibling,q=k.getBoundingClientRect();return !q.height?0:n?n.getBoundingClientRect().top-q.top:q.height+10},ka=[...A.querySelectorAll(AT)].reduce((a,k)=>a+bos(k),0),h1=ra.height-ka+(rl?rl.height-1:0),h2=rm?rm.height-12:0,H=Math.max(h1,h2)+2*P,K=Math.min(3,Math.sqrt(16e6/(W*H))),c=document.createElement('canvas');c.width=Math.round(W*K);c.height=Math.round(H*K);
+ const g=c.getContext('2d');g.scale(K,K);g.fillStyle='#0f2f66';g.fillRect(0,0,W,H);
+ const yol=(x,y,w,h,q)=>{q=Math.max(0,Math.min(q,w/2,h/2));g.beginPath();g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.closePath()};
+ const yaz=(t,x,y,h,s,k,orta)=>{g.font=`${s.fontStyle} ${s.fontWeight} ${N(s.fontSize)*k}px ${s.fontFamily}`;g.textAlign=orta?'center':'left';g.textBaseline='alphabetic';const m=g.measureText(t),a=m.fontBoundingBoxAscent,d=m.fontBoundingBoxDescent;g.fillText(t,x,y+(h-a-d)/2+a)};
+ const OZ=['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-dasharray','opacity','fill-opacity','display','color'];
+ const svg=async(e,X,Y,al)=>{const b=e.getBoundingClientRect(),v=e.viewBox.baseVal,k=e.cloneNode(true),E=[e,...e.querySelectorAll('*')],C=[k,...k.querySelectorAll('*')],pay=getComputedStyle(e).overflow==='visible'?12:0,o=b.width/v.width;
+  E.forEach((x,i)=>{const s=getComputedStyle(x);if(i)C[i].setAttribute('style',OZ.map(p=>`${p}:${s.getPropertyValue(p)}`).join(';'));else C[i].setAttribute('style',OZ.filter(p=>p!=='display'&&p!=='opacity').map(p=>`${p}:${s.getPropertyValue(p)}`).join(';'))});
+  k.querySelectorAll('text,title').forEach(x=>x.remove());const w=b.width+2*pay*o,h=b.height+2*pay*o;
+  k.setAttribute('xmlns','http://www.w3.org/2000/svg');k.setAttribute('viewBox',`${v.x-pay} ${v.y-pay} ${v.width+2*pay} ${v.height+2*pay}`);k.setAttribute('width',w*K);k.setAttribute('height',h*K);
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(k));await new Promise(r=>{im.onload=im.onerror=r});
+  g.globalAlpha=al;if(im.naturalWidth)g.drawImage(im,X+b.left-pay*o,Y+b.top-pay*o,w,h);
+  for(const t of e.querySelectorAll('text')){const q=t.getBoundingClientRect(),s=getComputedStyle(t);let a=al;for(let x=t;x!==e;x=x.parentNode)a*=N(getComputedStyle(x).opacity);g.globalAlpha=a;g.fillStyle=s.fill;yaz(t.textContent.trim(),X+q.left+q.width/2,Y+q.top,q.height,s,o,true)}};
+ const ciz=async(e,X,Y,al)=>{
+  if(e.nodeType===3){const s=getComputedStyle(e.parentNode),R=document.createRange(),re=s.fontVariantNumeric.includes('tabular')?/\d|[^\s\d]+/g:/\S+/g;let m;g.globalAlpha=al;g.fillStyle=s.color;while(m=re.exec(e.data)){R.setStart(e,m.index);R.setEnd(e,m.index+m[0].length);const q=R.getClientRects()[0];if(q&&q.width)/\d/.test(m[0])&&m[0].length===1?yaz(m[0],X+q.left+q.width/2,Y+q.top,q.height,s,1,true):yaz(s.textTransform==='uppercase'?m[0].toLocaleUpperCase('tr'):m[0],X+q.left,Y+q.top,q.height,s,1)}return}
+  if(e.nodeType!==1||e.matches('.bdfx'))return;const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')return;al*=N(s.opacity);
+  if(e.tagName.toLowerCase()==='svg')return svg(e,X,Y,al);
+  const b=e.getBoundingClientRect(),x=X+b.left,y=Y+b.top,w=b.width,h=b.height,q=s.borderTopLeftRadius.endsWith('%')?Math.min(w,h)*N(s.borderTopLeftRadius)/100:N(s.borderTopLeftRadius),bw=['Top','Right','Bottom','Left'].map(k=>s['border'+k+'Style']==='none'?0:N(s['border'+k+'Width']));g.globalAlpha=al;
+  if(w&&h&&s.display!=='contents'){
+   const hl=s.boxShadow.match(/^(rgba?\([^)]*\)) 0px 0px 0px ([\d.]+)px$/);if(hl){const n=N(hl[2]);yol(x-n,y-n,w+2*n,h+2*n,q+n);g.fillStyle=hl[1];g.fill()}
+   if(s.backgroundColor!=='rgba(0, 0, 0, 0)'){g.fillStyle=s.backgroundColor;if(s.clipPath.startsWith('polygon')){g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y+h/2);g.lineTo(x,y+h);g.closePath()}else yol(x,y,w,h,q);g.fill()}
+   if(e.tagName==='IMG'&&e.naturalWidth){const ix=x+bw[3],iy=y+bw[0],iw=w-bw[1]-bw[3],ih=h-bw[0]-bw[2],f=s.objectFit,o=f==='cover'?Math.max(iw/e.naturalWidth,ih/e.naturalHeight):Math.min(iw/e.naturalWidth,ih/e.naturalHeight),dw=f==='fill'?iw:e.naturalWidth*o,dh=f==='fill'?ih:e.naturalHeight*o,ps=s.objectPosition.split(' ').map(v=>v.endsWith('%')?N(v)/100:.5);g.save();yol(ix,iy,iw,ih,q-bw[0]);g.clip();g.drawImage(e,ix+(iw-dw)*ps[0],iy+(ih-dh)*(ps[1]??.5),dw,dh);g.restore()}
+   if(bw[0]&&bw.every(n=>n===bw[0])){g.strokeStyle=s.borderTopColor;g.lineWidth=bw[0];yol(x+bw[0]/2,y+bw[0]/2,w-bw[0],h-bw[0],q-bw[0]/2);g.stroke()}
+   else if(bw.some(n=>n)){g.save();yol(x,y,w,h,q);g.clip();[[x,y,w,bw[0],s.borderTopColor],[x+w-bw[1],y,bw[1],h,s.borderRightColor],[x,y+h-bw[2],w,bw[2],s.borderBottomColor],[x,y,bw[3],h,s.borderLeftColor]].forEach(([a,d,k,l,r])=>{if(k&&l){g.fillStyle=r;g.fillRect(a,d,k,l)}});g.restore()}}
+  for(const k of e.tagName==='DETAILS'&&!e.open?e.querySelectorAll(':scope>summary'):e.childNodes){if(k.nodeType===1&&k.matches(AT)){Y-=bos(k);continue}await ciz(k,X,Y,al)}};
+ // solda üst bilgiler ve ligler, sağda mevkiler; kısa olan sütun dikeyde ortalanır
+ const y1=(H-h1)/2,y2=(H-h2)/2;for(const k of A.children)await ciz(k,P-ra.left,y1-ra.top,1);
+ if(rl){g.globalAlpha=1;g.fillStyle='#2c5aa3';g.fillRect(P,y1+ra.height-ka-1,ra.width,1);await ciz(LG,P-rl.left,y1+ra.height-ka-rl.top,1);g.globalAlpha=1;g.fillStyle='#0f2f66';g.fillRect(0,y1+h1-1,P+ra.width+1,4)}
+ if(rm){g.globalAlpha=1;g.fillStyle='#2c5aa3';g.fillRect(W/2,P,1,H-2*P);for(const k of MV.children)await ciz(k,W/2+P-rm.left,y2-rm.top,1)}
+ const b=await new Promise(r=>c.toBlob(r,'image/png')),ad=sel.toLocaleLowerCase('tr').replace(/[çğıöşü]/g,k=>({'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u'})[k]).replace(/[^a-z]+/g,'-');
+ kpShow(b,c.toDataURL('image/png'),`cicekspor-${ad}.png`,sel);const d=document.getElementById('kpd');d.dataset.oyg='';d.querySelector('.kphn').textContent='Kaydetmek için görsele uzun bas'+(d.querySelector('[data-kpsh]')?' ya da Paylaş\'a dokun.':'.')}finally{if(MV)MV.open=acik}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-oyf]');if(!b||b.disabled)return;b.disabled=true;try{await ozetG()}finally{b.disabled=false}});
+document.getElementById('kpd').addEventListener('close',e=>{delete e.currentTarget.dataset.oyg});
 // Oyuncu detayında önceki/sonraki: yukarıdaki oyuncu listesinin görünen sırasını izler, uçlarda başa/sona döner
 const pnvR=()=>{const pc=document.getElementById('oyn');if(!pc)return;const old=pc.querySelector('.pnv');if(old)old.remove();if(!sel)return;
  const L=[...document.querySelectorAll('#ps button[data-n]')].map(b=>b.dataset.n),n=L.length,i=L.indexOf(sel);if(!n||(n===1&&i===0))return;
@@ -2296,8 +2330,11 @@ const pnvR=()=>{const pc=document.getElementById('oyn');if(!pc)return;const old=
  const el=document.createElement('div');el.className='pnv';el.setAttribute('role','group');el.setAttribute('aria-label','Oyuncular arasında geçiş');
  el.innerHTML=`<button type="button" data-pnv="p" data-to="${p}" title="Önceki oyuncu: ${p}" aria-label="Önceki oyuncu: ${p}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>${sh(p)}</span></button><span class="pnc">${i>=0?`${i+1} / ${n}`:''}</span><button type="button" data-pnv="s" data-to="${s}" title="Sonraki oyuncu: ${s}" aria-label="Sonraki oyuncu: ${s}"><span>${sh(s)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;pc.prepend(el)};
 {const h3=head;head=function(){h3();pnvR()}}
+// Maçlar bölümü lig satırlarının altında, gol-asistin üstünde durur; #pc yenilenirken kenara alınır
+{const h5=head,M=document.getElementById('oym');head=function(){document.getElementById('oyo').appendChild(M);h5();const pc=document.getElementById('pc'),t=pc.querySelector('.ptab');if(t)t.after(M);else pc.appendChild(M);M.open=!!(oyaS.pk===pk&&oyaS.l)}}
+const OYF='<button type="button" class="oyf" data-oyf title="Özetin görüntüsünü al" aria-label="Özetin görüntüsünü al"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h3.200L8.800 5h6.400l1.600 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13.200" r="3.700"/></svg></button>';// görüntü alma düğmesi, fotoğrafın hemen altında (yalnızca telefon)
 // Ad, fotoğraf ve toplamlar sekmelerin üstünde sabit durur
-{const h4=head;head=function(){h4();const h=document.getElementById('oyh');h.replaceChildren(...document.querySelectorAll('#pc>.czp,#pc>.bdbadge,#pc>.pctop'))}}
+{const h4=head;head=function(){h4();const h=document.getElementById('oyh');h.replaceChildren(...document.querySelectorAll('#pc>.czp,#pc>.bdbadge,#pc>.pctop'));const f=h.querySelector('.pph');if(f&&pk)f.insertAdjacentHTML('afterend',OYF)}}
 {const p3=pick;pick=function(){p3();pnvR()}}
 document.getElementById('oyn').addEventListener('click',e=>{const b=e.target.closest('[data-pnv]');if(!b)return;const w=b.dataset.pnv;sel=b.dataset.to;pk=NK[sel]||null;cl='all';setOyn();head();pick();draw();document.getElementById('oyd').scrollTop=0;const f=document.querySelector(`#oyn [data-pnv="${w}"]`);if(f)f.focus({preventScroll:true})});
 {const dk=(s,d,i)=>s.dataset.l+':'+((d.querySelector('summary')||{}).textContent||'').split('·')[0].trim();const keys=s=>{const c={};return [...s.querySelectorAll('details')].map(d=>{const b=dk(s,d);c[b]=(c[b]||0)+1;return [b+'#'+c[b],d]})};const lr0=lgRender;lgRender=function(){const st={};document.querySelectorAll('#lg section.lgc').forEach(s=>keys(s).forEach(([k,d])=>{st[k]=d.open}));lr0();document.querySelectorAll('#lg section.lgc').forEach(s=>keys(s).forEach(([k,d])=>{if(k in st)d.open=st[k]}))}}

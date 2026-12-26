@@ -389,12 +389,12 @@ header>.in{position:relative}
 .hform{font-size:13px;color:#fbd3e0;display:flex;align-items:center;gap:5px;justify-content:center}
 .fj{width:18px;height:18px;vertical-align:-4px}
 .yon{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-.yo{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:12px;align-content:start;display:grid;justify-items:center;text-align:center;width:84px;gap:2px}
+.yo{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:12px;align-content:start;display:grid;justify-items:center;text-align:center;min-width:84px;gap:2px}
 .yph{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #9cc8f5}
 .yph.ini{display:grid;place-items:center;font:800 18px Barlow,sans-serif;color:#0f2f66;background:#d3dae4}
 .yo:hover b{text-decoration:underline;text-underline-offset:3px}.yo:hover .yph{border-color:#f7c1d2}.yo:focus-visible{outline:2px solid #f7c1d2;outline-offset:4px}
 .yr{font:700 10.5px Barlow,sans-serif;letter-spacing:.06em;color:#9cc8f5;text-transform:uppercase}
-.yo b{font:600 13px/1.15 Barlow,sans-serif;color:#fff}
+.yo b{font:600 13px/1.15 Barlow,sans-serif;color:#fff;white-space:nowrap}
 .lgs{display:flex;gap:8px;align-items:flex-start}
 .lgc h2[data-tog]{cursor:pointer}
 .tog{all:unset;cursor:pointer;color:#9cc8f5;font-size:18px;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;transition:transform .15s;transform:rotate(-90deg)}
@@ -571,10 +571,10 @@ header>.in{position:relative}
   .calk{margin-left:0}
 }
 @media (max-width:600px){
-  .top .yon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .top .yo{width:auto}
+  .top .yon{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));gap:6px}
+  .top .yo{min-width:0}
   .top .yph{width:44px;height:44px}
-  .yo b{font-size:12px}
+  .yo b{font-size:min(12px,3.2vw)}
   .yr{font-size:9.5px}
 }
 .ytp{width:46px;height:46px;border-radius:50%;background:#fff;color:#c4302b;display:grid;place-items:center;font-size:20px;flex:none}

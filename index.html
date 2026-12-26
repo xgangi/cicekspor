@@ -1322,7 +1322,7 @@ main{padding:0}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-26T17:25";
+const GUNCELLEME="2026-12-26T17:29";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -1688,7 +1688,7 @@ function lgRender(){
   return `<section class="lgc open" id="lgp" data-pd="${pdG}" data-l="${k}" aria-label="${o.n}"><div class="lgs"><div class="lgh"><h2>${lim(k,'lgkh')}<span class="lt">${o.n}<small>${o.tc} takım</small></span></h2>${czL([k])}</div><button type="button" data-lkx aria-label="Kapat">✕</button></div><div class="lgb">${body}</div></section>`};
  // Bosphorus ve EfendiLig kartı; içinden lig ve kupa çıkar. Bilgisayarda ikisi birlikte, telefonda ayrı ayrı açılır
  const gr=(g,ad,L)=>{const o=lgO.has(g);return `<div class="lgg${o?' on':''}"><h2><button type="button" data-lgo="${g}" aria-expanded="${o}">${lim(g,'lggm')}${ad}</button></h2>${o?`<div class="lgks">${L.map(tile).join('')}</div>`:''}</div>${lgSel&&!lgW.matches&&L.includes(lgSel)?panel(lgSel):''}`};
- document.getElementById('lg').innerHTML=`<div class="lggs">${gr('B','Bosphorus',['B','K'])}${gr('E','EfendiLig',['E','EK'])}</div>${lgSel&&lgW.matches?panel(lgSel):''}`;
+ document.getElementById('lg').innerHTML=`<div class="lggs">${gr('B','BOSPHORUS FUTBOL LİGİ',['B','K'])}${gr('E','EFENDİLİG',['E','EK'])}</div>${lgSel&&lgW.matches?panel(lgSel):''}`;
 }
 
 const plF=()=>{const L=DS.filter(m=>m.hs!=null&&played(m)).slice(-5);if(!L.length)return '';return `<div class="plf"><span class="hfm" title="Oynadığı son maçlar, soldan sağa eskiden yeniye">${L.map(m=>{const r=res(m).r,t=`${m.d} · ${m.h} ${m.hs}–${m.as} ${m.a} · ${{G:'Galibiyet',B:'Beraberlik',M:'Mağlubiyet'}[r]}`;return `<i class="f${r}" data-m="${D.indexOf(m)}" role="button" tabindex="0" title="${t}" aria-label="${t}">${r}</i>`}).join('')}</span></div>`};

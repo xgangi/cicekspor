@@ -1330,7 +1330,7 @@ main{padding:0}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-26T17:57";
+const GUNCELLEME="2026-12-26T18:00";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -1912,7 +1912,7 @@ const mI=(d,t)=>`<svg class="nmi" viewBox="0 0 24 24" role="img" aria-label="${t
 let mdS={};const mdAc=(k,t,h,on)=>`<details class="mda" data-mda="${k}"${(mdS[k]??on)?' open':''}><summary><h5>${t}</h5></summary>${h}</details>`;
 function mdR(m){const us=m.h===C?'H':'A',x=MD[m.l+m.w],done=m.hs!=null,cn=!done&&lvOn(m),v=venOf(m),w=!done&&wxOf(m),dl=dLong(m).split(' '),
  G=x?x.ev.filter(e=>e[0]==='g'||e[0]==='p'):[],uN=x&&x[us]?[...x[us].xi,...x[us].sub].map(r=>r[1]):[],ad=(n,s)=>s===us&&uN.includes(n)?oyB(n):n;
- const am=n=>`<span class="mt"${n===C||m.l==='H'?` title="${n}"`:` data-rk="${n}" data-rl="${m.l}" role="button" tabindex="0" title="${n} detayı"`}><span class="vh">${n}</span>${tlg(n,'mdb')}${!done?`<span class="mtf">${hFm(m.l,n)}</span>`:''}</span>`;
+ const am=n=>`<span class="mt"${n===C||m.l==='H'?` title="${n}"`:` data-rk="${n}" data-rl="${m.l}" role="button" tabindex="0" title="${n} detayı"`}><span class="vh">${n}</span>${tlg(n,'mdb')}${!done?`<span class="mtf">${hFm(m.l,n,1)}</span>`:''}</span>`;
  // goller
  const gs=e=>`<span class="mgn"><b>${ad(e[1],e[2])}</b>${e[0]==='p'?'<small>penaltı</small>':''}${e[3]?`<small>asist ${ad(e[3],e[2])}</small>`:''}</span>`,
   vd=e=>`<span class="mgv">${e[6]!=null&&x.v?`<a class="giz" href="https://www.youtube.com/watch?v=${x.v}&t=${e[6]}s" target="_blank" rel="noopener" title="Golü izle" aria-label="${e[1]}, golü YouTube'da izle"><span class="gzi"></span></a>`:''}</span>`,
@@ -2125,7 +2125,10 @@ const rkOf=(l,n)=>{const g=ST[l]||{};for(const [gn,rows] of Object.entries(g)){c
 const fmOf=(l,n)=>l==='H'?'':n===C?DS.filter(x=>x.l===l&&x.hs!=null&&!x.bay).map(x=>{const o=x.h===C?x.hs-x.as:x.as-x.hs;return o>0?'G':o<0?'M':'B'}).slice(-5).join(''):l==='E'?((FM.E||{})[n]||''):rkM(n,l).slice(0,5).map(x=>x.r).reverse().join('');
 const FJ={E12:{h:"img/952bb0a442.webp",a:"img/5e02203419.webp"}};
 const hRk=(l,n)=>{const r=rkOf(l,n);return r?`<em class="hrk" title="${r.g?r.g+' · ':''}Lig sırası">${r.r}.</em>`:''};
-const hFm=(l,n)=>{const f=fmOf(l,n);return f?`<span class="hfm" title="Son ${f.length} maç (soldan sağa eskiden yeniye)" aria-label="Son ${f.length} maç: ${f}">${[...f].map(c=>`<i class="f${c}">${c}</i>`).join('')}</span>`:''};
+// maç detayındaki form: Bosphorus'ta lig ve kupa, EfendiLig'de lig ve kupa birlikte, tarih sırasıyla son 5 maç. Puan durumundaki form (fmOf) turnuvaya göredir
+const fmLg=l=>l==='E'||l==='EK'?['E','EK']:['B','K'];
+const fmMd=(l,n)=>l==='H'?'':n===C?DS.filter(x=>fmLg(l).includes(x.l)&&x.hs!=null&&!x.bay).slice(-5).map(x=>res(x).r).join(''):fmLg(l)[0]==='E'?fmOf('E',n):rkM(n).filter(x=>fmLg(l).includes(x.l)).slice(0,5).map(x=>x.r).reverse().join('');
+const hFm=(l,n,md)=>{const f=(md?fmMd:fmOf)(l,n);return f?`<span class="hfm" title="Son ${f.length} maç (soldan sağa eskiden yeniye)" aria-label="Son ${f.length} maç: ${f}">${[...f].map(c=>`<i class="f${c}">${c}</i>`).join('')}</span>`:''};
 const hInf=(l,n)=>{const r=rkOf(l,n),f=fmOf(l,n);return `<span class="hi">${r?`<span><b>${r.r}.</b> sıra${r.g?` · ${r.g}`:''}</span>`:''}${f?`<span class="hfm" title="Son ${f.length} maç (soldan sağa eskiden yeniye)" aria-label="Son ${f.length} maç: ${f}">${[...f].map(c=>`<i class="f${c}">${c}</i>`).join('')}</span>`:''}</span>`};
 const gcal=m=>{const k=dK(m);if(!k||!k.t||m.hs!=null)return '';const [hh,mi]=k.t.split(':').map(Number);const a=new Date(k.y,k.mo-1,k.d,hh,mi),b=new Date(a.getTime()+75*6e4);const f=x=>`${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}T${p2(x.getHours())}${p2(x.getMinutes())}00`;const e=encodeURIComponent;return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${e(`${m.h} – ${m.a} (${m.l==='H'?'hazırlık maçı':T[m.l].n+' '+(m.l==='K'?'Maç '+m.w:wkL(m))})`)}&dates=${f(a)}/${f(b)}&ctz=Europe/Istanbul&location=${e(venOf(m)||'')}&details=${e('Çiçekspor maçı')}`};
 const UA=navigator.userAgent,isAnd=/Android/i.test(UA),isIOS=/iPhone|iPad|iPod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);

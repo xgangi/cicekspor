@@ -1336,7 +1336,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-28T01:41";
+const GUNCELLEME="2026-12-28T01:43";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -2209,7 +2209,8 @@ try{const o=JSON.parse(localStorage.getItem('cs_kp')||'null');if(o&&o.s){for(con
 // hazırlık maçında iki ligin kadrosu birlikte gelir
 const kqL=()=>(KQM.l==='H'?KDA:KQM.l==='E'?KD.E:KD.B).filter(r=>!AYR.has(r[1])),kpNo=n=>(kqL().find(r=>r[1]===n)||info(n)||[''])[0];
 const kpCz=n=>KQM.l!=='H'&&CZ.some(c=>c.n===n&&c.kalan>0&&czM(c).includes(KQM));
-const kisa=n=>{const w=n.split(' ');return w[0][0]+'. '+w[w.length-1]};
+// Maç kadrosunda ve görselinde ad: yalnızca ad; takımda (iki lig, ayrılanlar hariç) aynı ad birden çoksa hepsi G. Angı biçiminde. HIT: iki adlılarda Gökhan'ın seçtiği ad
+const HIT={'Muhammed Yusuf Erdem':'Yusuf','Erden Arda Demiröz':'Arda','Adem Anıl Kartal':'Anıl','Hasan Furkan Şen':'Furkan','Arif Metin Koç':'Metin','Mevlüt Mücahit Koca':'Mücahit','Refia Zehra Gökçek':'Zehra','Şerif Berkan Şen':'Berkan'},ilk=n=>HIT[n]||n.split(' ')[0],AD=KDA.map(o=>o[1]).filter(n=>!AYR.has(n)).map(ilk),kisa=n=>{if(AD.filter(a=>a===ilk(n)).length<2)return ilk(n);const w=n.split(' ');return w[0][0]+'. '+w[w.length-1]};
 const kqR=()=>KQM.h===C?KQM.a:KQM.h,kqZ=()=>{const k=dK(KQM);return `${dLong(KQM).replace(/ \d{4}/,'')}${k&&k.t?' '+KQM.t:''}`};
 const kqB=m=>upc(m)?`<button type="button" class="msb" data-kpm="${D.indexOf(m)}" title="Bu maçın kadrosunu kur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M4 12h16M9 2.500v3h6v-3M9 21.500v-3h6v3"/><circle cx="12" cy="12" r="2.600"/></svg>Maç kadrosu</button>`:'';
 // P'deki yerleri Q'daki yerlere, toplam uzaklık en az olacak biçimde eşler (kaleci kaleciye). P: [x,y,kaleci mi]
@@ -2257,8 +2258,7 @@ async function kpCizim(){const m=KQM,q=kqG(),k0=dK(m),w0=wxOf(m),v0=venOf(m),k=q
  // çizgi ikonlar: sayfadakilerle aynı
  const ik=(d,c='#9cc8f5')=>ldImg('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`));
  const [iT,iS,iK,iH,iY,iR,iG]=await Promise.all([ik('<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4"/>'),ik('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.300 2"/>'),ik('<path d="M12 21.500s7-6.600 7-12a7 7 0 1 0-14 0c0 5.400 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.600"/>'),w0?ik(WXI(w0.k)):null,ik('<path d="M12 3.500s6 6.600 6 11a6 6 0 0 1-12 0c0-4.400 6-11 6-11z"/>'),ik('<path d="M3 9h11.500a2.700 2.700 0 1 0-2.600-3.500M3 13.500h15.500a2.700 2.700 0 1 1-2.600 3.500M3 18h7.500"/>'),ik('<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01" stroke-width="2.600"/>')]);
- // yalnızca ad; takımda (iki lig, ayrılanlar hariç) aynı ad birden çoksa hepsi G. ANGI biçiminde. HIT: iki adlılarda kullanılan ad
- const HIT={'Muhammed Yusuf Erdem':'Yusuf','Erden Arda Demiröz':'Arda','Adem Anıl Kartal':'Anıl','Hasan Furkan Şen':'Furkan','Arif Metin Koç':'Metin','Mevlüt Mücahit Koca':'Mücahit','Refia Zehra Gökçek':'Zehra','Şerif Berkan Şen':'Berkan'},ilk=n=>HIT[n]||n.split(' ')[0],AD=KDA.map(o=>o[1]).filter(n=>!AYR.has(n)).map(ilk),soy=n=>(AD.filter(a=>a===ilk(n)).length>1?kisa(n):ilk(n)).toLocaleUpperCase('tr');
+ const soy=n=>kisa(n).toLocaleUpperCase('tr');
  // sahadaki yer: u geriden ileriye (0 yakın, 1 uzak kenar), v soldan sağa > ekran [x,y,ölçek]
  const CX=440,YN=1062,YF=286,ZF=1.32,HY=(ZF*YF-YN)/(ZF-1),pr=(u,v)=>{const e=1/(1+u*(ZF-1));return [CX+(v-.5)*850*e,HY+(YN-HY)*e,e]},plan=(x,y,p)=>pr(p==='KL'?.06:.035+(1-y/100)*.86+(p==='FV'?.018:p==='OOS'?-.014:0),x/100);
  const ciz=()=>{const h=q.h[0],F=FORMS[h.f],c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.fillStyle='#040916';g.fillRect(0,0,W,H);

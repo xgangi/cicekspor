@@ -1336,7 +1336,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-28T01:43";
+const GUNCELLEME="2026-12-28T01:46";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -2210,7 +2210,7 @@ try{const o=JSON.parse(localStorage.getItem('cs_kp')||'null');if(o&&o.s){for(con
 const kqL=()=>(KQM.l==='H'?KDA:KQM.l==='E'?KD.E:KD.B).filter(r=>!AYR.has(r[1])),kpNo=n=>(kqL().find(r=>r[1]===n)||info(n)||[''])[0];
 const kpCz=n=>KQM.l!=='H'&&CZ.some(c=>c.n===n&&c.kalan>0&&czM(c).includes(KQM));
 // Maç kadrosunda ve görselinde ad: yalnızca ad; takımda (iki lig, ayrılanlar hariç) aynı ad birden çoksa hepsi G. Angı biçiminde. HIT: iki adlılarda Gökhan'ın seçtiği ad
-const HIT={'Muhammed Yusuf Erdem':'Yusuf','Erden Arda Demiröz':'Arda','Adem Anıl Kartal':'Anıl','Hasan Furkan Şen':'Furkan','Arif Metin Koç':'Metin','Mevlüt Mücahit Koca':'Mücahit','Refia Zehra Gökçek':'Zehra','Şerif Berkan Şen':'Berkan'},ilk=n=>HIT[n]||n.split(' ')[0],AD=KDA.map(o=>o[1]).filter(n=>!AYR.has(n)).map(ilk),kisa=n=>{if(AD.filter(a=>a===ilk(n)).length<2)return ilk(n);const w=n.split(' ');return w[0][0]+'. '+w[w.length-1]};
+const HIT={'Muhammed Yusuf Erdem':'Yusuf','Erden Arda Demiröz':'Arda','Adem Anıl Kartal':'Anıl','Hasan Furkan Şen':'Furkan','Arif Metin Koç':'Metin','Mevlüt Mücahit Koca':'Mücahit','Refia Zehra Gökçek':'Zehra','Şerif Berkan Şen':'Berkan'},ilk=n=>HIT[n]||n.split(' ')[0],AD=KDA.map(o=>o[1]).filter(n=>!AYR.has(n)).map(ilk),kisa=n=>{if(AD.filter(a=>a===ilk(n)).length<2)return ilk(n);return ilk(n)[0]+'. '+n.split(' ').pop()};
 const kqR=()=>KQM.h===C?KQM.a:KQM.h,kqZ=()=>{const k=dK(KQM);return `${dLong(KQM).replace(/ \d{4}/,'')}${k&&k.t?' '+KQM.t:''}`};
 const kqB=m=>upc(m)?`<button type="button" class="msb" data-kpm="${D.indexOf(m)}" title="Bu maçın kadrosunu kur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M4 12h16M9 2.500v3h6v-3M9 21.500v-3h6v3"/><circle cx="12" cy="12" r="2.600"/></svg>Maç kadrosu</button>`:'';
 // P'deki yerleri Q'daki yerlere, toplam uzaklık en az olacak biçimde eşler (kaleci kaleciye). P: [x,y,kaleci mi]

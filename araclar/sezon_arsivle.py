@@ -8,7 +8,7 @@ index.html'i değiştirmez. Yeni sezona geçerken ayrıca:
   3. Biten sezonun maçları H2H listesine özet ve z alanıyla ("2026-2027|B12") eklenir.
 """
 import re, sys, pathlib
-ADLAR = 'PL D KD ST SNT SN KM KT TB EK CZ MD AYR AYRT YON VEN MVK TS FRM FM FJ SZN'.split()
+ADLAR = 'PL D KD ST SNT SN KM KT TB EK CZ MD AYR AYRT YON VEN MVK TS FRM FM FJ SZN ELM ELP'.split()
 
 def deger(s, i):
     """i konumundaki [ ya da { ile başlayan değeri, dizge ve yorumları atlayarak döndürür."""

@@ -4,6 +4,7 @@ window.SEZON=(()=>{const C="Çiçekspor";return {
 TR:{"E":{"n":"EfendiLig","kn":"Lig","tc":15},"EP":{"n":"EfendiLig Play-Off","kn":"Play-Off","tc":15},"EK":{"n":"EfendiLig Kupası","kn":"Kupa","tc":16,"kp":1,"k":"K"},"EA":{"n":"ATK Ligi","kn":"ATK Ligi","tc":6,"nt":"27 Nisan'daki FBU maçı (1–1) hem kupa yarı finali hem ATK Ligi maçı sayıldı; burada kupada yer alıyor."},"ES":{"n":"Süper Kupa","kn":"Süper Kupa","tc":4,"kp":1,"k":"K"}},
 PLO:{"n":4,"t":"Play-off: İlk 4 ve son 4 takım A grubunda, aradakiler B grubunda oynadı."},
 SON:{"EK":"Finalist","ES":"Finalist"},
+ELM:{EK:[["Ön eleme 1. tur",1409,1410],["Ön eleme 2. tur",1516,1517],["Çeyrek final",1606,1607],["Yarı final",1627,1627],["Final",1813,1813]],ES:[["Yarı final",902,902],["Final",908,908]]},
 SAHA:"",
 SZN:{E:12},
 PL:{

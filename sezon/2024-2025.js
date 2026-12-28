@@ -3,6 +3,7 @@
 window.SEZON=(()=>{const C="Çiçekspor";return {
 TR:{"EK":{"n":"EfendiLig Kupası","kn":"Kupa","tc":16,"kp":1,"k":"K"}},
 SON:{"EK":"Şampiyon"},
+ELM:{EK:[["Ön eleme 1. tur",1403,1404],["Ön eleme 2. tur",1503,1505],["Çeyrek final",1614,1629],["Yarı final",1720,1720],["Final",1731,1731]]},
 SAHA:"",
 SZN:{E:11},
 PL:{

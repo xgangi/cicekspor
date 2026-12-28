@@ -1033,6 +1033,12 @@ h1 span.hys{display:flex;flex-direction:column;align-items:center;width:max-cont
 .kd ul.kcol li.kh>.ksb:nth-child(3){justify-self:start}
 /* Kulüp logoları: beyaz zemin yok, koyu logolar için ince açık kontur */
 img.kl.kl{box-shadow:none;background:none;border-radius:0;padding:0;filter:drop-shadow(0 0 .6px rgba(255,255,255,.9)) drop-shadow(0 0 .6px rgba(255,255,255,.6))}
+img.kl.kab,img.kl.kab.kk{filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}.mt[data-rk]:hover img.kl.kab{filter:brightness(1.12) drop-shadow(0 4px 4px rgba(0,0,0,.45))}#mdl .mdb.kab{width:104px;height:104px}@media (max-width:480px){#mdl .mdb.kab{width:min(88px,22vw);height:min(88px,22vw)}}
+/* Rakip kadrosu: ortada dar sütun; numara solda, ad ortada, mevki sağda */
+.mk2.tk .mks:not(.biz){width:100%;max-width:340px;margin:0 auto;text-align:center}.mk2.tk .mks:not(.biz) h6 .mkl{display:block;width:76px;height:76px;margin:4px auto 0}.mk2.tk .mks:not(.biz) .mkr li,.mk2.tk .mks:not(.biz) .mkr:not(:has(>li>i:not(:empty))) li{grid-template-columns:56px minmax(0,1fr) 56px;gap:0 4px}.mk2.tk .mks:not(.biz) .mkr li>b{text-align:left}.mk2.tk .mks:not(.biz) .mkr li>span{justify-content:center}.mk2.tk .mks:not(.biz) .mkr li>i{grid-area:1/3}.mk2.tk .mks:not(.biz) .mkr li>em{grid-area:1/3;gap:4px}.mk2.tk .mks:not(.biz) .mkr em .in{margin:0}
+/* Kenarı koyu amblemler (KOYU listesi): lacivertte kaybolmasın diye belirgin açık kontur */
+img.kl.kk{filter:drop-shadow(0 0 .6px #e3edfb) drop-shadow(0 0 .6px #e3edfb) drop-shadow(0 0 .6px #e3edfb) drop-shadow(0 0 .6px #e3edfb)}
+.mt[data-rk]:hover img.kl.kk{filter:brightness(1.15) drop-shadow(0 0 .6px #e3edfb) drop-shadow(0 0 .6px #e3edfb) drop-shadow(0 0 .6px #e3edfb) drop-shadow(0 0 .6px #e3edfb)}
 .rdot.up{background:none;box-shadow:inset 0 0 0 2px #6fa8e8}
 @media (max-width:700px){.cc[data-m] .cts{font-size:11.5px;overflow:visible;text-overflow:clip;white-space:nowrap}.cc.up{padding:3px 0}}
 .calk .rdot.B{background:#d5dbe4}
@@ -1345,7 +1351,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-28T09:14";
+const GUNCELLEME="2026-12-28T10:49";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -1734,7 +1740,10 @@ const wxOf=m=>{if(m.l==='H'&&venOf(m)!==SAHA)return null;const k=dK(m);if(!k||!k
 const WXB='<path d="M7 15.5h9.800a3.700 3.700 0 0 0 .5-7.360A5.500 5.500 0 0 0 6.700 8.200 3.700 3.700 0 0 0 7 15.500z"/>',WXI=k=>k<=1?'<path d="M20 14.200A8.300 8.300 0 1 1 9.800 4a6.800 6.800 0 0 0 10.200 10.200z"/>':k<=3?'<g transform="translate(0 1.500)">'+WXB+'</g>':k<50?WXB+'<path d="M5 18.500h14M8 21.500h8"/>':(k>=70&&k<80)||(k>=83&&k<90)?WXB+'<path d="M8 19h.01M12 21.500h.01M16 19h.01M12 18.500h.01" stroke-width="2.400"/>':k>=90?WXB+'<path d="M12.500 14.500l-2.500 3.700h3.500L11 22"/>':WXB+'<path d="M8.500 18.500l-1 2.500M12.500 18.500l-1 2.500M16.500 18.500l-1 2.500"/>';
 const wxS=w=>`${w.t}, ${w.p!=null?`yağış %${w.p}, `:''}rüzgâr ${w.r} km/sa`,wxH=w=>`<span class="wxi" title="Maç saatindeki hava tahmini: ${w.c}°C, ${wxS(w)}"><svg class="nmi" viewBox="0 0 24 24" role="img" aria-label="${w.t}">${WXI(w.k)}</svg>${w.c}°C</span>`;
 const SAHA='Selimiye Stadı';const venOf=m=>VEN[m.l+m.w]||(m.l==='H'?'':SAHA);
-const tlg=(n,c='tlg')=>n===C?`<img class="${c} kl" src="${CREST}" alt="">`:TL[n]?`<img class="${c} kl" src="${TL[n]}" alt="">`:`<span class="${c} ini">${ini(n)}</span>`;
+const KOYU=new Set(["Red Lions","Dynamicstar","Nonni","Son Baskı FK","Son Vapur","The Wall SK","Wednesday","Tiki Taka","Espora","Neşeli Ayaklar","Quzen Park Rangers","Durkay United","Tiyatro"]);// kenarı laciverte yakın amblemler; yeni koyu amblem gelirse eklenir
+// maç detayındaki kabartmalı amblemler: img/r/ altında aynı dosya adıyla (bizimki arma.webp); dosya yoksa düz amblem gelir
+const tlgK=(n,c)=>n!==C&&!TL[n]?tlg(n,c):`<img class="${c} kl kab${KOYU.has(n)?' kk':''}" src="${n===C?'img/r/arma.webp':TL[n].replace('img/','img/r/')}" onerror="this.onerror=null;this.src='${n===C?'img/arma.webp':TL[n]}'" alt="">`;
+const tlg=(n,c='tlg')=>n===C?`<img class="${c} kl" src="${CREST}" alt="">`:TL[n]?`<img class="${c} kl${KOYU.has(n)?' kk':''}" src="${TL[n]}" alt="">`:`<span class="${c} ini">${ini(n)}</span>`;
 const GUN={Pzt:'Pazartesi',Sal:'Salı',Çar:'Çarşamba',Per:'Perşembe',Cum:'Cuma',Cmt:'Cumartesi',Paz:'Pazar'};
 const dLong=m=>{const k=dK(m);if(!k)return m.d;const g=(m.d.match(/(Pzt|Sal|Çar|Per|Cum|Cmt|Paz)$/)||[])[1];return `${k.d} ${AYF[k.mo]} ${k.y}${g?' '+GUN[g]:''}`};
 // bir günden fazlaysa gün, azsa saat ve dakika
@@ -2113,7 +2122,7 @@ const SAHAC='<svg class="kpcz" viewBox="0 0 100 114" preserveAspectRatio="none" 
 let mdS={};const mdAc=(k,t,h,on)=>`<details class="mda" data-mda="${k}"${(mdS[k]??on)?' open':''}><summary><h5>${t}</h5></summary>${h}</details>`;
 function mdR(m){const us=m.h===C?'H':'A',x=MD[m.l+m.w],done=m.hs!=null,cn=!done&&lvOn(m),v=venOf(m),w=!done&&wxOf(m),dl=dLong(m).split(' '),
  G=x?x.ev.filter(e=>e[0]==='g'||e[0]==='p'):[],uN=x&&x[us]?[...x[us].xi,...x[us].sub].map(r=>r[1]):[],ad=(n,s)=>s===us&&uN.includes(n)?oyB(n):n;
- const am=n=>`<span class="mt"${n===C||m.l==='H'?` title="${n}"`:` data-rk="${n}" data-rl="${m.l}" role="button" tabindex="0" title="${n} detayı"`}><span class="vh">${n}</span>${tlg(n,'mdb')}${!done?`<span class="mtf">${hFm(m.l,n,1)}</span>`:''}</span>`;
+ const am=n=>`<span class="mt"${n===C||m.l==='H'?` title="${n}"`:` data-rk="${n}" data-rl="${m.l}" role="button" tabindex="0" title="${n} detayı"`}><span class="vh">${n}</span>${tlgK(n,'mdb')}${!done?`<span class="mtf">${hFm(m.l,n,1)}</span>`:''}</span>`;
  // goller
  const gs=e=>`<span class="mgn"><b>${ad(e[1],e[2])}</b>${e[0]==='p'?'<small>penaltı</small>':''}${e[3]?`<small>asist ${ad(e[3],e[2])}</small>`:''}</span>`,
   vd=e=>`<span class="mgv">${e[6]!=null&&x.v?`<a class="giz" href="https://www.youtube.com/watch?v=${x.v}&t=${e[6]}s" target="_blank" rel="noopener" title="Golü izle" aria-label="${e[1]}, golü YouTube'da izle"><span class="gzi"></span></a>`:''}</span>`,
@@ -2127,7 +2136,7 @@ function mdR(m){const us=m.h===C?'H':'A',x=MD[m.l+m.w],done=m.hs!=null,cn=!done&
   const yok=sub&&biz&&(x&&x.dnp&&x.dnp.includes(n)||p&&p.s==='k');
   return {n,biz,my,pz,g,as,kt,T,yok}},sat=(s,r,sub)=>{const {n,biz,my,pz,g,as,kt,T,yok}=bil(s,r,sub);
   return `<li${biz?` data-oyl="${n}"`:''}><b>${r[0]}</b><span>${biz?oyB(n)+ayr(n):n}${kt}${g?`<span class="mkg" title="Gol">${ICG}${g>1?`<small>${g}</small>`:''}</span>`:''}${as?`<span class="mkg" title="Asist">${ICA}${as>1?`<small>${as}</small>`:''}</span>`:''}</span><em>${yok?'oynamadı':T.map(([y,d])=>`<span class="${y}">${IK[y]}${d!=null?d+"'":''}</span>`).join('')}</em><i${my?` title="${[].concat((MVK[NK[n]]||{})[m.l+m.w]).flatMap(z=>Array.isArray(z)?[z[0]]:typeof z==='string'?[z]:[]).filter(z=>MVY[z]).map(z=>MVY[z][0]).join(', ')}"`:''}>${/^\d/.test(pz)?'':pz}</i></li>`};
- const kad=(s,name,xi,sub,c)=>`<section class="mks${s===us?' biz':''}"><h6 title="${name}">${tlg(name,'mkl')}<span class="vh">${name}</span></h6><p class="mds">İlk 11</p><ol class="mkr">${(s===us?mvD(m,xi):xi).map(r=>sat(s,r)).join('')}</ol>${sub.length?`<p class="mds">Yedekler</p><ol class="mkr">${sub.map(r=>sat(s,r,1)).join('')}</ol>`:''}${c?`<p class="mdc">Teknik sorumlu: ${c}</p>`:''}</section>`;
+ const kad=(s,name,xi,sub,c)=>`<section class="mks${s===us?' biz':''}"><h6 title="${name}">${tlgK(name,'mkl')}<span class="vh">${name}</span></h6><p class="mds">İlk 11</p><ol class="mkr">${(s===us?mvD(m,xi):xi).map(r=>sat(s,r)).join('')}</ol>${sub.length?`<p class="mds">Yedekler</p><ol class="mkr">${sub.map(r=>sat(s,r,1)).join('')}</ol>`:''}${c?`<p class="mdc">Teknik sorumlu: ${c}</p>`:''}</section>`;
  // bizim kadro sahada: ilk 11 o maçtaki gerçek mevkisinde (MVK), mevkisi eksik oyuncu varsa eski liste kalır
  const sahN=x&&x[us]?[...x[us].xi,...x[us].sub].map(r=>ilk(r[1])):[],sahA=n=>(sahN.filter(a=>a===ilk(n)).length>1?ilk(n)[0]+'. '+n.split(' ').pop():kisa(n)).toLocaleUpperCase('tr'),
   sahF=(r,sub,alt=sub)=>{const o=bil(us,r,sub),ok=o.T.map(([y,d])=>`<i class="${y}">${IK[y]}${d!=null?d+"'":''}</i>`).join(''),ek=(o.g?`<i title="Gol">${ICG}${o.g>1?o.g:''}</i>`:'')+(o.as?`<i title="Asist">${ICA}${o.as>1?o.as:''}</i>`:'')+(o.kt?`<i>${o.kt}</i>`:'');

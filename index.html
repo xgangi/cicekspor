@@ -1390,7 +1390,7 @@ if(SZA)document.write('<script src="sezon/'+SZS+'.js"><\/script>');
 let SZE=SZA&&window.SEZON||{};if(SZA&&!window.SEZON)szGit(SZL[0]);
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-28T18:15";
+const GUNCELLEME="2026-12-28T18:17";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -2486,7 +2486,7 @@ function kpInit(){const box=document.getElementById('kpb'),d=document.getElement
 // Form: Bosphorus ligi ve kupasında sonuçlardan (rkM) hesaplanır; EfendiLig'de maç tarihleri belli olmadığı için siteden alınır.
 const FM=SZE.FM||{E:{"AC Nevizade":"MGMGB","1337 Crew FC":"GGGMM","Calypso 33":"GMMMG","Football Brothers United":"BGMGB","Baston Villa":"GMBBG","Spartakistanbul":"GBMMM","Bordreaux JB":"GMBGG","Son Baskı FK":"GMGGG","Büyük Avlu":"MMBGM","GoodFellas FC":"GGGGG","Atletico Hybrid":"BMMMM","The Wall SK":"MMBMM","Fire Dryer FC":"MBBMM","Dikilitaş Galaxy FC":"GGBBG"}};
 const rkOf=(l,n)=>{const g=ST[l]||{};for(const [gn,rows] of Object.entries(g)){const i=rows.findIndex(r=>r[0]===n);if(i>=0)return {r:i+1,g:gn}}return null};
-const fmOf=(l,n)=>l==='H'?'':n===C?DS.filter(x=>x.l===l&&x.hs!=null&&!x.bay).map(x=>res(x).r).slice(-5).join(''):l==='E'?((FM.E||{})[n]||''):rkM(n,l).slice(0,5).map(x=>x.r).reverse().join('');
+const fmOf=(l,n)=>l==='H'?'':n===C?DS.filter(x=>(x.l===l||x.ek&&x.ek[0]===l)&&x.hs!=null&&!x.bay).map(x=>res(x.l===l?x:ekM(x)).r).slice(-5).join(''):l==='E'?((FM.E||{})[n]||''):rkM(n,l).slice(0,5).map(x=>x.r).reverse().join('');
 const FJ=SZE.FJ||{E12:{h:"img/952bb0a442.webp",a:"img/5e02203419.webp"}};
 const hRk=(l,n)=>{const r=rkOf(l,n);return r?`<em class="hrk" title="${r.g?r.g+' · ':''}Lig sırası">${r.r}.</em>`:''};
 // maç detayındaki form: Bosphorus'ta lig ve kupa, EfendiLig'de lig ve kupa birlikte, tarih sırasıyla son 5 maç. Puan durumundaki form (fmOf) turnuvaya göredir

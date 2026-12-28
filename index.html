@@ -1345,7 +1345,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 <script>
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-28T02:20";
+const GUNCELLEME="2026-12-28T09:14";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -2145,7 +2145,7 @@ function mdR(m){const us=m.h===C?'H':'A',x=MD[m.l+m.w],done=m.hs!=null,cn=!done&
  <div class="mdsc">${am(m.h)}<span class="mdz"><b class="msc">${done?`${m.hs} – ${m.as}`:cn?`${LIVE.hs} – ${LIVE.as}`:saat||'–'}</b>${cn?`<em title="Dakika yaklaşıktır">Canlı, ${lvMin()}</em>`:''}<span>${dl.slice(0,3).join(' ')}</span><small>${gun}${(done||cn)&&saat?(gun?', ':'')+saat:''}</small></span>${am(m.a)}</div>
  ${!done&&m.st?`<p class="mdn">${m.st}</p>`:''}${m.fix?'<p class="mdn">Bu maçın sonucu sitede henüz girilmedi; kadro bilgisi takımın bildirimine dayanıyor.</p>':''}
  <div class="mdf"><span>${mI('<path d="M12 21.5s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.6"/>','Saha')}${v||'Saha belli değil'}</span>${x&&x.ref?`<span>${mI('<path d="M3 11.5a5.5 5.5 0 0 0 10.6 2.1L21 12V8.5H10.5A5.5 5.5 0 0 0 3 11.5z"/><circle cx="8.5" cy="11.5" r="1.4"/>','Hakem')}${x.ref}</span>`:''}${x&&x.mvp?`<span>${MVI}<span>${ad(x.mvp,us)}</span></span>`:''}${done&&x&&x.v?`<a href="https://www.youtube.com/watch?v=${x.v}" target="_blank" rel="noopener" title="Maçın yayını${m.l==='H'?'':`, ${ytN(m.l)} YouTube kanalı`}"><span class="gzi"></span>Maçı izle</a>`:''}${done&&m.l!=='H'?msB(m):''}${w?wxH(w):''}${!done&&gcal(m)&&kalT(m)?`<a href="${isIOS?acal(m):gcal(m)}" target="_blank" rel="noopener">${mI('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M12 12.6v5M9.5 15.1h5"/>','Takvim')}Takvime ekle</a>`:''}${w?`<span class="tam">${wxS(w)}</span>`:''}${done?'':kqB(m)}${bdMs(m,'tam')}</div>
- ${gl?`<h5>Goller</h5><ul class="mgl">${gl}</ul>`:''}${K?mdAc('k',sah?'Kadromuz':x&&x.H&&x.A?'Kadrolar':'Kadro',K,!!sah||!done):''}${h2hR(m)}`}
+ ${gl?mdAc('g','Goller',`<ul class="mgl">${gl}</ul>`,true):''}${K?mdAc('k',sah?'Kadromuz':x&&x.H&&x.A?'Kadrolar':'Kadro',K,!!sah||!done):''}${h2hR(m)}`}
 // Maç detayında önceki/sonraki: bütün maçlar tarih sırasıyla; uçlarda başa ya da sona dönmez
 let mnL=null;// maç detayı oyuncu penceresinden açıldıysa [oyuncu, maçlar]; değilse bütün maçlar
 const mnvR=m=>{const L=mnL?mnL[1]:DS.filter(x=>!x.bay),i=L.indexOf(m);if(i<0)return '';const kt=x=>{const k=dK(x);return k?`${k.d} ${AYF[k.mo].slice(0,3)}`:x.d};

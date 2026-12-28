@@ -1033,7 +1033,9 @@ h1 span.hys{display:flex;flex-direction:column;align-items:center;width:max-cont
 #srd{width:min(520px,96vw)}#srd .rkm{margin-top:0}#srd .fxl{margin:0}.rkm.rka.srl li{grid-template-columns:78px 28px minmax(0,1fr) auto}.tsf i{font:600 18px/1 Barlow,sans-serif;color:#9cc8f5;margin-left:-1px}
 .tsf .fxl{width:22px;height:22px;object-fit:contain;margin:0;font-size:9px}
 @media (min-width:900px){#ts .tsg{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1440px){#ts .tsg{grid-template-columns:minmax(0,1.07fr) minmax(0,.98fr) minmax(0,.95fr) minmax(0,1.2fr) minmax(0,.95fr) minmax(0,1.07fr)}}
+@media (min-width:1440px){#ts .tsg{grid-template-columns:minmax(0,1.08fr) minmax(0,.93fr) minmax(0,.92fr) minmax(0,1.19fr) minmax(0,.93fr) minmax(0,1.2fr)}#tsg .tsc h3{min-height:32px}}
+/* oyuncu kutularında ad hep tek satır */
+@media (max-width:899px){#ts .tsg{grid-template-columns:repeat(auto-fit,minmax(min(100%,236px),1fr))}}#tsg .tsa{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kd .ayr,.tsc .ayr{width:17px;height:17px;flex:none}
 @container (min-width:476px){.kd ul.kcol+ul.kcol{border-left:1px solid #4f7fc4;padding-left:16px}}
 .kd ul.kcol li>span.kn{overflow:visible;white-space:normal;font-size:14px}
@@ -1383,7 +1385,7 @@ if(SZA)document.write('<script src="sezon/'+SZS+'.js"><\/script>');
 const SZE=SZA&&window.SEZON||{};if(SZA&&!window.SEZON)szGit(SZL[0]);
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-28T11:54";
+const GUNCELLEME="2026-12-28T12:02";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -2022,6 +2024,8 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=qr.querySelector('b
 qr.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b)choose(b.dataset.n)});
 document.addEventListener('click',e=>{if(!e.target.closest('.qs'))qr.hidden=true});}
 const TS=SZE.TS||{"E": {"Mustafa Rasim Kıyıcı": [2, 0, 0, 0], "Özgür Sallancı": [6, 0, 0, 0], "Mustafa Parlak": [1, 0, 0, 0], "Adem Hızıroğlu": [6, 0, 0, 0], "Volkan Karayel": [11, 1, 1, 0], "Serkan Kaya": [2, 0, 0, 0], "Gökhan Alpman": [9, 1, 0, 0], "Gökhan Sezer": [7, 2, 3, 0], "Erkan Tunçer": [12, 4, 2, 0], "Fidel Yıldız": [11, 0, 0, 0], "Gökhan Angı": [7, 0, 0, 0], "Onur Çağlar": [10, 2, 1, 0], "Arif Metin Koç": [2, 0, 0, 0], "Oğuzhan Zengin": [3, 0, 0, 0], "Burak Fındık": [9, 0, 0, 0], "Engin Aydın": [10, 1, 1, 0], "Abidin Arslan": [8, 3, 2, 0], "Hasan Furkan Şen": [2, 1, 0, 0], "Erden Arda Demiröz": [6, 1, 0, 0], "Kaan Başman": [4, 0, 0, 0], "Uğraş Metin": [8, 2, 0, 0], "Bora Çakıroğlu": [1, 0, 0, 0], "Gökhan Işık": [2, 0, 0, 0], "Volkan Çoban": [7, 0, 1, 0], "Doğan Deniz": [5, 0, 0, 0], "Refia Zehra Gökçek": [2, 0, 0, 0], "Erhan Güler": [1, 0, 0, 0], "Kerem Yılandil": [1, 2, 0, 0], "Mevlüt Mücahit Koca": [2, 1, 0, 0]}, "B": {"Arif Metin Koç": [3, 0, 0, 0], "Engin Aydın": [9, 0, 0, 1], "Yiğit Meral": [9, 0, 1, 3], "Burak Fındık": [4, 0, 0, 1], "Erkan Tunçer": [12, 3, 1, 1], "Metehan Şimşir": [3, 0, 1, 1], "Gökhan Sezer": [8, 0, 0, 0], "Mevlüt Mücahit Koca": [3, 0, 1, 0], "Muhammed Yusuf Erdem": [8, 5, 1, 1], "Fidel Yıldız": [11, 0, 0, 0], "Hasan Furkan Şen": [2, 3, 1, 0], "Abidin Arslan": [10, 2, 1, 0], "Adem Anıl Kartal": [10, 0, 0, 0], "Erden Arda Demiröz": [4, 0, 1, 0], "Mustafa Rasim Kıyıcı": [1, 0, 0, 0], "Volkan Karayel": [6, 0, 1, 1], "Onur Çağlar": [9, 0, 1, 0], "Özgür Sallancı": [2, 0, 0, 0], "Tolga Fidan": [8, 8, 4, 1], "Uğraş Metin": [6, 2, 2, 0], "Doğan Deniz": [1, 0, 0, 0], "Sercan Çelik": [2, 0, 0, 0], "Volkan Çoban": [5, 0, 0, 1], "Adem Hızıroğlu": [5, 1, 1, 0], "Gökhan Işık": [1, 0, 0, 0], "Gökhan Angı": [4, 0, 0, 0], "Semih Akpınar": [2, 0, 1, 1], "Kerem Yılandil": [1, 1, 0, 0], "Oğuzhan Zengin": [3, 0, 0, 0], "Serkan Kaya": [2, 1, 0, 0], "Semih Gültekin": [1, 0, 0, 0], "Osman Yenal Gürmen": [2, 0, 0, 0]}, "K": {"Onur Çağlar": [1, 0, 1, 0], "Fidel Yıldız": [1, 0, 0, 0], "Adem Anıl Kartal": [1, 0, 0, 0], "Osman Yenal Gürmen": [1, 0, 0, 0], "Gökhan Angı": [1, 0, 0, 0], "Volkan Çoban": [1, 0, 0, 0], "Abidin Arslan": [1, 2, 1, 0], "Muhammed Yusuf Erdem": [1, 0, 2, 0], "Gökhan Alpman": [1, 0, 0, 0], "Erkan Tunçer": [1, 1, 0, 0], "Tolga Fidan": [1, 2, 0, 0], "Metin Bekar": [1, 0, 0, 0], "Semih Gültekin": [1, 0, 0, 0]}};
+// iki adlılarda Gökhan'ın seçtiği ad; tsN: İstatistikler kutularında her yerde aynı biçimde seçilen ad + soyad
+const HIT={'Muhammed Yusuf Erdem':'Yusuf','Erden Arda Demiröz':'Arda','Adem Anıl Kartal':'Anıl','Hasan Furkan Şen':'Furkan','Arif Metin Koç':'Metin','Mevlüt Mücahit Koca':'Mücahit','Refia Zehra Gökçek':'Zehra','Şerif Berkan Şen':'Berkan'},ilk=n=>HIT[n]||n.split(' ')[0],tsN=n=>ilk(n)+' '+n.split(' ').pop();
 const sh=n=>{const w=n.split(' ');return w.length>2?w[0][0]+'. '+w.slice(1).join(' '):n};
 {const v=l=>new Set([...KD[l].map(x=>x[1]),...Object.keys(TS[l]),...(l==='B'?Object.keys(TS.K):[])]),b=v('B');BOTH=new Set([...v('E')].filter(n=>b.has(n)))}// kadrosunda olduğu ya da maçına çıktığı ligler
 
@@ -2076,7 +2080,7 @@ function tsRender(t){const agg={};for(const l of (t==='all'?['B','K','E']:t==='B
   ['kart gören',v=>v[3]+v[4]*2,v=>PX([20,20,20],[[v[0]],[v[3],1],[v[4]||0,1]]),[20,20,20],['<i class="jr"></i>',KRT(0),KRT(1)],[v=>v[0],v=>v[3],v=>v[4]||0]]];
  return cols.map(([h,f,d,w,hd,ks],ci)=>{
   const all=(ci===0?[...Object.entries(agg),...RS.filter(n=>!agg[n]).map(n=>[n,[0,0,0,0,0]])]:Object.entries(agg)).filter(([n,v])=>!AYR.has(n)&&(ci===0||f(v,n)>0)),top=all.sort((a,b)=>f(b[1],b[0])-f(a[1],a[0])||tbk(ci,a,b)||a[0].localeCompare(b[0],'tr')).slice(0,5);
-  return `<div class="tsc"><h3><span>${ci===0?"Maç başına süre":ci===4?"Maçın oyuncusu":"En çok "+h}</span><em>${PH(w,hd)}</em></h3><ol>${top.length?top.map(([n,v])=>{return `<li><span class="tsn"><button type="button" class="tsa" data-go="${n}" title="${n}: oyuncu detayı">${sh(n)}</button>${ayr(n)}</span><span class="tsv">${d(v,n)}</span></li>`}).join(''):'<li class="tsx">'+(ci===5?"Kart görmedik":"Kayıt yok")+'</li>'}</ol></div>`}).join('')}
+  return `<div class="tsc"><h3><span>${ci===0?"Maç başına süre":ci===4?"Maçın oyuncusu":"En çok "+h}</span><em>${PH(w,hd)}</em></h3><ol>${top.length?top.map(([n,v])=>{return `<li><span class="tsn"><button type="button" class="tsa" data-go="${n}" title="${n}: oyuncu detayı">${tsN(n)}</button>${ayr(n)}</span><span class="tsv">${d(v,n)}</span></li>`}).join(''):'<li class="tsx">'+(ci===5?"Kart görmedik":"Kayıt yok")+'</li>'}</ol></div>`}).join('')}
 {const box=document.getElementById('ts'),tb=document.getElementById('tst'),tg=document.getElementById('tsg');let tt='all';const TN=[['B','Bosphorus (lig ve kupa)'],['E','EfendiLig']],TI={B:BL,E:EL};
  tb.innerHTML=TN.map(([k,n])=>`<button type="button" class="tla" data-t="${k}" aria-pressed="false" title="${n}" aria-label="${n}"><img alt="" src="${TI[k]}"></button>`).join('');
  const r=()=>{document.getElementById('tso').innerHTML=tsOz(tt);tg.innerHTML=tsRender(tt)};r();
@@ -2290,7 +2294,7 @@ try{const o=JSON.parse(localStorage.getItem('cs_kp')||'null');if(o&&o.s){for(con
 const kqL=()=>(KQM.l==='H'?KDA:KQM.l==='E'?KD.E:KD.B).filter(r=>!AYR.has(r[1])),kpNo=n=>(kqL().find(r=>r[1]===n)||info(n)||[''])[0];
 const kpCz=n=>KQM.l!=='H'&&CZ.some(c=>c.n===n&&c.kalan>0&&czM(c).includes(KQM));
 // Maç kadrosunda ve görselinde ad: yalnızca ad; takımda (iki lig, ayrılanlar hariç) aynı ad birden çoksa hepsi G. Angı biçiminde. HIT: iki adlılarda Gökhan'ın seçtiği ad
-const HIT={'Muhammed Yusuf Erdem':'Yusuf','Erden Arda Demiröz':'Arda','Adem Anıl Kartal':'Anıl','Hasan Furkan Şen':'Furkan','Arif Metin Koç':'Metin','Mevlüt Mücahit Koca':'Mücahit','Refia Zehra Gökçek':'Zehra','Şerif Berkan Şen':'Berkan'},ilk=n=>HIT[n]||n.split(' ')[0],AD=KDA.map(o=>o[1]).filter(n=>!AYR.has(n)).map(ilk),kisa=n=>{if(AD.filter(a=>a===ilk(n)).length<2)return ilk(n);return ilk(n)[0]+'. '+n.split(' ').pop()};
+const AD=KDA.map(o=>o[1]).filter(n=>!AYR.has(n)).map(ilk),kisa=n=>{if(AD.filter(a=>a===ilk(n)).length<2)return ilk(n);return ilk(n)[0]+'. '+n.split(' ').pop()};
 const kqR=()=>KQM.h===C?KQM.a:KQM.h,kqZ=()=>{const k=dK(KQM);return `${dLong(KQM).replace(/ \d{4}/,'')}${k&&k.t?' '+KQM.t:''}`};
 const kqB=m=>upc(m)?`<button type="button" class="msb" data-kpm="${D.indexOf(m)}" title="Bu maçın kadrosunu kur"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M4 12h16M9 2.500v3h6v-3M9 21.500v-3h6v3"/><circle cx="12" cy="12" r="2.600"/></svg>Maç kadrosu</button>`:'';
 // P'deki yerleri Q'daki yerlere, toplam uzaklık en az olacak biçimde eşler (kaleci kaleciye). P: [x,y,kaleci mi]

@@ -1390,7 +1390,7 @@ if(SZA)document.write('<script src="sezon/'+SZS+'.js"><\/script>');
 let SZE=SZA&&window.SEZON||{};if(SZA&&!window.SEZON)szGit(SZL[0]);
 {
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-28T18:07";
+const GUNCELLEME="2026-12-28T18:15";
 // LIVE: canlı skor. k=lig+hafta, hs/as=skor, t0=ilk yarı başlangıcı, t2=ikinci yarı başlangıcı (null ise 5 dk devre arası varsayılır)
 const LIVE=null;
 {const d=new Date(GUNCELLEME),p=n=>String(n).padStart(2,"0"),e=document.getElementById("upd");if(e)e.textContent=`Son güncelleme: ${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
@@ -1675,7 +1675,7 @@ const SN=(SZE.SN||[
 ["E",12,"",1214.5,23,21,1,2],
 ["E",12,"",1221,3,8,0,9],
 ["E",13,"",1222.0,14,1,3,3]]).map(([l,w,d,k,h,a,hs,as])=>({l,w,d,k,h:SNT[h],a:SNT[a],hs,as}));
-const rkM=(n,l)=>[...SN,...D.filter(m=>!m.bay&&m.hs!=null).map(m=>{const k=dK(m)||{};return {l:m.l,w:m.w,d:m.d,k:((k.mo<8?12:0)+k.mo)*100+k.d,h:m.h,a:m.a,hs:m.hs,as:m.as,i:D.indexOf(m)}})].filter(m=>(m.h===n||m.a===n)&&(!l||m.l===l)).sort((x,y)=>y.k-x.k||y.w-x.w).map(m=>{const e=m.h===n,u=e?m.hs:m.as,v=e?m.as:m.hs;return {...m,o:e?m.a:m.h,ev:e,r:u>v?'G':u<v?'M':'B'}});
+const rkM=(n,l)=>[...SN,...D.filter(m=>!m.bay&&m.hs!=null).map(m=>{const k=dK(m)||{};return {l:m.l,w:m.w,d:m.d,k:((k.mo<8?12:0)+k.mo)*100+k.d,h:m.h,a:m.a,hs:m.hs,as:m.as,i:D.indexOf(m),ek:m.ek}})].filter(m=>(m.h===n||m.a===n)&&(!l||m.l===l||m.ek&&m.ek[0]===l)).map(m=>l&&m.l!==l?{...m,l,w:m.ek[1]}:m).sort((x,y)=>y.k-x.k||y.w-x.w).map(m=>{const e=m.h===n,u=e?m.hs:m.as,v=e?m.as:m.hs;return {...m,o:e?m.a:m.h,ev:e,r:u>v?'G':u<v?'M':'B'}});
 // Rakiplerin kendi aralarındaki kalan maçlar: [turnuva, hafta, tarih, saat, ev, deplasman]. Bizimkiler D'den gelir, buraya yazılmaz.
 // Sonucu SN'ye girilen maç listeden kendiliğinden düşer; saati geçip sonucu girilmeyen maçta "Sonuç bekleniyor" yazar.
 const KM=(SZE.KM||[
@@ -1752,6 +1752,8 @@ K:{"Erenköy":[1,1],"Quzen Park Rangers":[4,0],"Mezzo":[2,0],"Son Vapur":[2,0],"
 const ELM=SZE.ELM||{};
 const ELP=SZE.ELP||{};
 const elG=m=>{const k=dK(m);return k?(k.mo<8?12+k.mo:k.mo)*100+k.d:0},elV=m=>!m.bay&&(ELM[m.l]||[]).some(([,b,s])=>elG(m)>=b&&elG(m)<=s);// elV: eleme maçı mı; kupadaki "Maçlar" listesinde yalnızca grup maçları durur
+// ek:[turnuva, hafta]: iki turnuvada birden sayılan maç; ikinci turnuvanın listesinde, formunda ve rakip penceresinde normal süre skoruyla görünür, istatistiğe bir kez katılır
+const ekM=m=>{const {pen,r,tn,...o}=m;return {...o,w:m.ek[1],i0:D.indexOf(m)}};
 const elT=l=>{const gn=elG,H=[...SN.filter(m=>m.l===l),...D.filter(m=>m.l===l&&!m.bay).map(m=>({...m,k:gn(m),i:D.indexOf(m)})),...KM.filter(m=>m.l===l&&!SN.some(x=>x.l===l&&x.w===m.w&&x.h===m.h&&x.a===m.a)).map(m=>({...m,k:gn(m)}))].sort((a,b)=>a.k-b.k);
  const T0=(ELM[l]||[]).map(([n,b,s])=>{const E=[];for(const m of H.filter(m=>m.k>=b&&m.k<=s)){const e=E.find(e=>e.h===m.a&&e.a===m.h||e.h===m.h&&e.a===m.a);if(e)e.L.push(m);else E.push({h:m.h,a:m.a,L:[m]})}return [n,E]}).filter(t=>t[1].length);
  T0.forEach(([,E],i)=>E.forEach(e=>{const P=e.L.map(m=>m.hs==null?null:m.h===e.h?[m.hs,m.as]:[m.as,m.hs]);e.P=P;if(P.includes(null))return;const x=P.reduce((t,q)=>t+q[0]-q[1],0),m=e.L[e.L.length-1];
@@ -1845,8 +1847,8 @@ const IGU={B:['Bosphorus Futbol Ligi','bosphorusfutbolligi.com','bosphorusfutbol
 const snc=k=>{const q=rkOf(k,C);return (SZE.SON||{})[k]||(q?(q.g?q.g+' ':'')+q.r+'. sıra':'')};// biten sezonda turnuvanın sonucu
 if(!IKI)lgO.add('E');if(LGB.length<2)lgSel=LGB[0];// biten sezonda lig kartı, tek turnuva varsa ayrıntısı da açık gelir
 function lgRender(){
- const sec=l=>{const L=D.filter(m=>m.l===l&&!elV(m)),ms=SZA?L:[...L.filter(m=>m.hs!=null),...L.filter(m=>m.hs==null)],G=ST[l]||{},bz=Object.keys(G).find(k=>G[k].some(x=>x[0]===C)),dg=Object.keys(G).filter(k=>k!==bz);
-  const mr=m=>{if(m.bay)return `<li data-w="${m.w}" class="byw"><span class="nd ndg"><span>${m.d}</span><span></span></span><span class="pmo">Bay haftası</span></li>`;const x=m.hs!=null?res(m):null;return `<li data-w="${m.w}" data-t="${m.h===C?m.a:m.h}" data-m="${D.indexOf(m)}" role="button" tabindex="0" title="Maç detayı">${ndH(m)}<span class="pmo">v ${m.h===C?m.a:m.h}${m.h===C?'':' <small>(d)</small>'}${!x&&m.st?` <small>(${m.st})</small>`:''}${m.tn?` <small class="ptn">${m.tn}${m.pen?', pen. '+m.pen:''}</small>`:''}</span>${x?`<b class="pms pr-${x.r}">${m.hs} – ${m.as}</b>`:''}</li>`};
+ const sec=l=>{const L=D.filter(m=>m.l===l&&!elV(m)||m.ek&&m.ek[0]===l).map(m=>m.ek&&m.ek[0]===l?ekM(m):m).sort((a,b)=>a.ek||b.ek?elG(a)-elG(b):0),ms=SZA?L:[...L.filter(m=>m.hs!=null),...L.filter(m=>m.hs==null)],G=ST[l]||{},bz=Object.keys(G).find(k=>G[k].some(x=>x[0]===C)),dg=Object.keys(G).filter(k=>k!==bz);
+  const mr=m=>{if(m.bay)return `<li data-w="${m.w}" class="byw"><span class="nd ndg"><span>${m.d}</span><span></span></span><span class="pmo">Bay haftası</span></li>`;const x=m.hs!=null?res(m):null;return `<li data-w="${m.w}" data-t="${m.h===C?m.a:m.h}" data-m="${m.i0??D.indexOf(m)}" role="button" tabindex="0" title="Maç detayı">${ndH(m)}<span class="pmo">v ${m.h===C?m.a:m.h}${m.h===C?'':' <small>(d)</small>'}${!x&&m.st?` <small>(${m.st})</small>`:''}${m.tn?` <small class="ptn">${m.tn}${m.pen?', pen. '+m.pen:''}</small>`:''}</span>${x?`<b class="pms pr-${x.r}">${m.hs} – ${m.as}</b>`:''}</li>`};
   return `${T[l].nt?`<p class="mvn">${T[l].nt}</p>`:''}${bz==null&&!ms.length?'':`<div class="lgcols${bz==null?' tek':''}">${bz==null?'':`<div class="kblk"><details class="kd" open><summary>Puan durumu</summary><div class="pdg" role="group" aria-label="Tablo görünümü">${[['k','Kısa'],['f','Form'],['t','Tam']].map(([k,t])=>`<button type="button" data-pdg="${k}" aria-pressed="${pdG===k}">${t}</button>`).join('')}</div>${stT({[bz]:G[bz]},l)}</details></div>`}<div class="kblk"><details class="kd" open><summary>Maçlar</summary><ol class="nx pm nxh"><li><span class="nd ndg"><span>Tarih</span><span>Saat</span></span><span>Rakip</span><span>Skor</span></li></ol><ol class="nx pm">${ms.map(mr).join('')}</ol></details></div></div>`}${dg.length?`<div class="kblk"><details class="kd" open><summary>Diğer gruplar</summary><div class="dgr">${dg.map(k=>`<div>${stT({[k]:G[k]},l)}</div>`).join('')}</div></details></div>`:''}${elR(l)}`};
  const ndH=m=>{const p=(m.d||'').split(' '),g=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],w=g.includes(p[p.length-1])?p[p.length-1]:'',t=m.t&&m.t.includes(':')?m.t:'';return `<span class="nd ndg"><span>${p[0]} ${p[1]} <span class="ndy">${(dK(m)||{}).y||''} </span>${w}</span><span class="ndt">${t}</span></span>`};
  const czL=ls=>{const c=CZ.filter(x=>ls.includes(x.l)&&x.kalan>0);return c.length?`<p class="czl"><b><svg class="nmi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg> Cezalı</b> ${c.map(x=>`${x.n} · ${x.toplam?x.toplam+' maç ceza, ':''}${x.kalan} maç kaldı <small>(${x.tur.replace(' cezası','')})</small>`).join(' · ')}</p>`:''};
@@ -2236,7 +2238,7 @@ const mnS=el=>{if(el.dataset.mnv)return;const m=D[+el.dataset.m];
  if(el.dataset.mvy&&MVG){mnL=[MVG[0],MVG[1][el.dataset.mvy].L.map(z=>z[0])];return}// mevki listesinden: o mevkideki maçlar
  if(el.closest('.h2h')){if(mnL&&!mnL[1].includes(m))mnL=null;return}// H2H'den: gelinen liste maçı içeriyorsa sürer
  if(el.closest('#rkd')&&document.getElementById('mdl').open){if(mnL&&!mnL[1].includes(m))mnL=null;return}// maç detayı > rakip penceresi: gelinen liste sürer
- if(el.closest('#lgp,#rkd,.hzl')){mnL=['',DS.filter(x=>!x.bay&&x.l===m.l)];return}// lig kartından: yalnızca o turnuva
+ if(el.closest('#lgp,#rkd,.hzl')){const p=el.closest('#lgp'),q=p?p.dataset.l:m.l;mnL=['',DS.filter(x=>!x.bay&&(x.l===q||x.ek&&x.ek[0]===q))];return}// lig kartından: yalnızca o turnuva
  if(!el.closest('#oyd')||!sel){mnL=null;return}const S=el.closest('#list')?new Set([...document.querySelectorAll('#list [data-m]')].map(x=>D[+x.dataset.m])):new Set(DR.filter(x=>!x.bay&&x.hs!=null&&played(x)));S.add(m);mnL=[sel,DS.filter(x=>S.has(x))]};
 // Başka sezonun maç detayı: sayfa o sezona geçmez. Sezon dosyası bir kez yüklenir; szDe veriyi yalnızca pencere çizilirken (eşzamanlı) değiştirir, hemen geri koyar
 const SZV={},szYk=y=>SZV[y]||(SZV[y]=new Promise((ok,no)=>{const e=window.SEZON,j=document.createElement('script');j.src='sezon/'+y+'.js';j.onload=()=>{const v=window.SEZON;window.SEZON=e;j.remove();if(v&&v!==e){SZV[y].v=v;ok(v)}else no()};j.onerror=()=>{j.remove();no()};document.head.append(j)}),SZV[y].catch(()=>{delete SZV[y]}),SZV[y]);

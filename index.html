@@ -1379,7 +1379,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 // SEZONLAR: en yeni en başta; ilk sıradaki güncel sezondur ve verisi aşağıdaki sabitlerdedir (D, MD, ST...).
 // Biten sezonun aynı adlı sabitleri sezon/<sezon>.js dosyasında durur (araclar/sezon_arsivle.py üretir), seçilince oradan okunur.
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-29T11:18";
+const GUNCELLEME="2026-12-30T17:59";
 const SZL=["2026-2027","2025-2026","2024-2025"];
 const SZW=/github\.io$|^localhost$/.test(location.hostname);// adreste ?sezon= yalnızca sitede kullanılır
 const SZP=(()=>{let q=new URLSearchParams(location.search);if(!SZW)try{q=new URLSearchParams(sessionStorage.getItem('cs-sezon')||'')}catch(e){}return q})();
@@ -1474,7 +1474,7 @@ const D=SZE.D||[
 {l:"B",w:11,d:"17 Ara Per",t:"23:00",h:"Nonni",a:C,hs:4,as:1,p:{OC:{s:"i",mn:60},ET:{s:"i",mn:60},GS:{s:"i",mn:60},V:{s:"i",mn:60},OZ:{s:"i",mn:60},AK:{s:"i",mn:60},MK:{s:"y",mn:30},TF:{s:"i",mn:60,ev:{g:1}},AA:{s:"i",mn:37,ev:{a:1}},UM:{s:"i",mn:40},KY:{s:"k"},SC:{s:"y",mn:20},YM:{s:"i",mn:60},FY:{s:"i",mn:53},SK:{s:"k"}}},
 {l:"E",w:6,d:"22 Ara Sal",t:"23:00",h:C,a:"1337 Crew FC",nt:"6. haftadan ertelenen maç",ert:1,hs:5,as:1,p:{AA:{s:"i",mn:60,ev:{g:1}},BF:{s:"i",mn:60},EA:{s:"i",mn:60},ET:{s:"i",mn:60,ev:{g:2,a:2}},FY:{s:"i",mn:55,ps:"çıktı, tekrar girdi"},GA:{s:"i",mn:35,ev:{g:1}},GS:{s:"i",mn:60,ev:{g:1}},OC:{s:"i",mn:60,ev:{a:1}},UM:{s:"i",mn:35},V:{s:"i",mn:60,ev:{a:1}},VC:{s:"i",mn:35},O:{s:"y",mn:30},G:{s:"y",mn:25},KB:{s:"y",mn:25},AM:{s:"k"},KY:{s:"k"},MK:{s:"k"},OZ:{s:"k"}}},
 {l:"B",w:12,d:"24 Ara Per",t:"22:00",h:C,a:"Wednesday",hs:5,as:1,p:{OC:{s:"i",mn:60},VC:{s:"i",mn:38,ev:{y:1}},OZ:{s:"i",mn:30},FY:{s:"i",mn:52,ps:"çıktı, tekrar girdi"},EA:{s:"i",mn:60},ET:{s:"i",mn:48},AA:{s:"i",mn:30},GS:{s:"i",mn:60},YM:{s:"i",mn:60,ev:{a:1}},ED:{s:"i",mn:52,ps:"çıktı, tekrar girdi",ev:{a:1}},TF:{s:"i",mn:60,ev:{g:4,a:1}},UM:{s:"y",mn:30,ev:{g:1,a:2}},SK:{s:"y",mn:30},O:{s:"y",mn:30},OG:{s:"y",mn:20},KY:{s:"k"}}},
-{l:"H",w:1,d:"29 Ara 2026 Sal",t:"22:00",h:C,a:"AC Nevizade"},
+{l:"H",w:1,d:"29 Ara 2026 Sal",t:"22:00",h:C,a:"AC Nevizade",es:["Skor aile arasında kalsın","Soranlara güzel bir akşamdı deyin."]},
 {l:"K",w:2,d:"8 Oca 2027 Cum",t:"00:00",h:C,a:"Red Lions"},
 {l:"B",w:13,d:"13 Oca 2027 Çar",t:"22:00",h:"Espora",a:C},
 {l:"E",w:13,d:"18 Oca 2027 Pzt",t:"22:00",h:C,a:"Bordreaux JB"},
@@ -1818,8 +1818,8 @@ const YTC={E:'https://www.youtube.com/@EfendiLig',B:'https://www.youtube.com/@Bo
  <span class="hteams"><span class="ht"><span class="hlg">${tlg(m.h)}${hRk(m.l,m.h)}</span><span class="htn"><b>${m.h.toLocaleUpperCase('tr')}</b>${hFm(m.l,m.h)}</span></span><span class="vs">–</span><span class="ht"><span class="htn"><b>${m.a.toLocaleUpperCase('tr')}</b>${hFm(m.l,m.a)}</span><span class="hlg">${tlg(m.a)}${hRk(m.l,m.a)}</span></span></span>
  <span class="hmeta"><span>${dLong(m)}</span><span>${m.t}</span><span>${v||'Konum bilgisi girilmedi'}</span>${w?`<span>${w.t} · ${w.c}°C · yağış %${w.p} · rüzgâr ${w.r} km/sa</span>`:''}</span>
  </div>${liveOf(m)?`<a class="hlive" href="${YTC[m.l==='E'?'E':'B']}/live" target="_blank" rel="noopener"><span class="hdot"></span>CANLI · Maçın yayınını izle<small>${ytN(m.l)} YouTube kanalı</small></a>`:''}<div class="hact"><button type="button" class="hkp" data-kpopen><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/></svg>Kadro</button>${calB(m,'hkp')}</div>`}
-// hazırlık maçı: yayın yoktur, canlı yayın düğmesi çıkmaz; maç sürerken yalnızca "Canlı" yazar, bitince "Sonuç bekleniyor"
-const hzT=m=>kalT(m)||(upc(m)?'Canlı':'Sonuç bekleniyor');
+// hazırlık maçı: yayın yoktur, canlı yayın düğmesi çıkmaz; maç sürerken yalnızca "Canlı" yazar, bitince "Sonuç bekleniyor"; skoru bilerek girilmeyen maçta onun yerine es:[karttaki yazı, detaydaki not]
+const hzT=m=>kalT(m)||(upc(m)?'Canlı':m.es?m.es[0]:'Sonuç bekleniyor');
 const liveOf=m=>{if(m.l==='H')return false;const k=dK(m);if(!k||!k.t)return false;const t0=new Date(k.s+'+03:00').getTime(),n=Date.now();return n>=t0-15*6e4&&n<=t0+80*6e4};setInterval(()=>{try{heroR();document.querySelectorAll('[data-kal]').forEach(e=>{const m=D[+e.dataset.kal];if(m.l==='H'){e.textContent=hzT(m);e.classList.toggle('cn',e.textContent==='Canlı')}else e.textContent=kalT(m)||'Maç başladı'})}catch(e){}},60000);
 // telefonda başkan ve kaptanlar sayfanın altında: pembe çizgi ile son güncelleme arasında
 {const y=document.getElementById('yon'),ev=y.parentNode,sn=y.nextSibling,q=matchMedia('(max-width:600px)'),f=()=>{if(q.matches)document.querySelector('.alt .upd').before(y);else ev.insertBefore(y,sn)};q.addEventListener('change',f);f()}
@@ -2058,7 +2058,7 @@ const sh=n=>{const w=n.split(' ');return w.length>2?w[0][0]+'. '+w.slice(1).join
 
 // Maçta giydiğimiz kombin: lig+hafta > forma, şort, konç (p pembe, b mavi, w beyaz). Gökhan verir, tahmin edilmez; kaydı olmayan maçta kombin çizilmez
 const KN={p:'Pembe',b:'Mavi',w:'Beyaz'};
-const FRM=SZE.FRM||{B12:'bbb',E6:'pww',B11:'pbb',E12:'pww',B10:'bww',E11:'bbb',K1:'pww',E10:'bbw',B9:'pww',E9:'pww',B8:'bbb',E8:'pww',B7:'pbb',E7:'bbw',B6:'bbb',B5:'pbb',E4:'pww',B4:'pbb',E5:'bww',B3:'bbb',E3:'bbw',B2:'pbp',E2:'pww',B1:'bbb',E1:'ppw'};
+const FRM=SZE.FRM||{H1:'bww',B12:'bbb',E6:'pww',B11:'pbb',E12:'pww',B10:'bww',E11:'bbb',K1:'pww',E10:'bbw',B9:'pww',E9:'pww',B8:'bbb',E8:'pww',B7:'pbb',E7:'bbw',B6:'bbb',B5:'pbb',E4:'pww',B4:'pbb',E5:'bww',B3:'bbb',E3:'bbw',B2:'pbp',E2:'pww',B1:'bbb',E1:'ppw'};
 const frA=k=>`${KN[k[0]]} forma, ${KN[k[1]].toLocaleLowerCase('tr')} şort, ${KN[k[2]].toLocaleLowerCase('tr')} konç`;
 let TSR,TSL,TGL;function tsOz(t){const LS=lgK(t),o={n:0,G:0,B:0,M:0,g:0,y:0,s:0};
  for(const m of D){if(m.bay||m.hs==null||!LS.includes(m.l))continue;const x=res(m);o.n++;o[x.r]++;o.g+=x.me;o.y+=x.op;if(!x.op)o.s++}
@@ -2224,7 +2224,7 @@ function mdR(m){const us=m.h===C?'H':'A',x=MD[m.l+m.w],done=m.hs!=null,cn=!done&
  const saat=m.t&&m.t.includes(':')?m.t:'',gun=dl.slice(3).join(' ');
  return `<div class="mdh"><span class="mdlg">${lbA(m.l)}<span>${ligA(m)}</span></span><button type="button" class="mdx-c" data-close aria-label="Kapat">✕</button></div>
  <div class="mdsc">${am(m.h)}<span class="mdz"><b class="msc">${done?`${m.hs} – ${m.as}`:cn?`${LIVE.hs} – ${LIVE.as}`:saat||'–'}</b>${cn?`<em title="Dakika yaklaşıktır">Canlı, ${lvMin()}</em>`:''}<span>${dl.slice(0,3).join(' ')}</span><small>${gun}${(done||cn)&&saat?(gun?', ':'')+saat:''}</small></span>${am(m.a)}</div>
- ${!done&&m.st?`<p class="mdn">${m.st}</p>`:''}${m.fix?'<p class="mdn">Bu maçın sonucu sitede henüz girilmedi; kadro bilgisi takımın bildirimine dayanıyor.</p>':''}
+ ${!done&&m.st?`<p class="mdn">${m.st}</p>`:''}${!done&&m.es&&!upc(m)?`<p class="mdn"><b>${m.es[0]}</b><br>${m.es[1]}</p>`:''}${m.fix?'<p class="mdn">Bu maçın sonucu sitede henüz girilmedi; kadro bilgisi takımın bildirimine dayanıyor.</p>':''}
  ${m.pen?`<p class="mdn">Penaltılarla ${m.pen} ${m.r==='G'?'kazandık':'kaybettik'}</p>`:''}
  <div class="mdf">${SZA&&!v?'':`<span>${mI('<path d="M12 21.5s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.6"/>','Saha')}${v||'Saha belli değil'}</span>`}${x&&x.ref?`<span>${mI('<path d="M3 11.5a5.5 5.5 0 0 0 10.6 2.1L21 12V8.5H10.5A5.5 5.5 0 0 0 3 11.5z"/><circle cx="8.5" cy="11.5" r="1.4"/>','Hakem')}${x.ref}</span>`:''}${x&&x.mvp?`<span>${MVI}<span>${ad(x.mvp,us)}</span></span>`:''}${done&&x&&x.v?`<a href="https://www.youtube.com/watch?v=${x.v}" target="_blank" rel="noopener" title="Maçın yayını${m.l==='H'?'':`, ${ytN(m.l)} YouTube kanalı`}"><span class="gzi"></span>Maçı izle</a>`:''}${done&&m.l!=='H'?msB(m):''}${w?wxH(w):''}${!done&&gcal(m)&&kalT(m)?`<a href="${isIOS?acal(m):gcal(m)}" target="_blank" rel="noopener">${mI('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M12 12.6v5M9.5 15.1h5"/>','Takvim')}Takvime ekle</a>`:''}${w?`<span class="tam">${wxS(w)}</span>`:''}${done||!upc(m)?'':`<span class="mgs">${kqB(m)}${mgB(m)}</span>`}${bdMs(m,'tam')}</div>
  ${gl?mdAc('g','Goller',`<ul class="mgl">${gl}</ul>`,true):''}${K?mdAc('k',sah?'Kadromuz':x&&x.H&&x.A?'Kadrolar':'Kadro',K,!!sah||!done):''}${h2hR(m)}`}

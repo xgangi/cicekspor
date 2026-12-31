@@ -1114,7 +1114,8 @@ main{padding:0}
 #oyd .pnv{margin:0;padding:0;border:0}
 #oyd .pc{margin:12px 0 0;padding:0;background:none!important;border:0!important;box-shadow:none!important}
 #oyd .ptab{margin-top:0;border-top:0}
-#oyd #oyh{padding-bottom:12px;border-bottom:1px solid var(--line)}#oyd #oym{margin-top:0}#oyd .ptab+#oym{border-top:0}#oyd #oym .kl2{margin-top:2px}#oyd #oym .ayb:first-child{margin-top:14px}#oyd .oya>summary{justify-content:center;padding:0}#oyd .oya>summary::after{margin-right:-17px}#oyd .sum:empty{display:none}#oyd .sum{color:#cfe2fb;font-weight:400;min-height:0}
+#oyd #oyh{padding-bottom:12px;border-bottom:1px solid var(--line)}#oyd #oym{margin-top:0}#oyd .ptab+#oym{border-top:0}#oyd #oym .kl2{margin-top:2px}#oyd #oym .ayb:first-child{margin-top:14px}#oyd .oya>summary{justify-content:center;padding:0}
+.krs{border-bottom:1px solid var(--line)}.krs>summary,.krt{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;align-items:center;gap:12px;min-height:50px;padding:0 6px;font-size:16px}.krs>summary{cursor:pointer;list-style:none}.krs>summary::-webkit-details-marker{display:none}.krs>summary::after{content:"";justify-self:end;width:8px;height:8px;margin:-4px 2px 0 0;border:solid #9cc8f5;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.krs[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}.krs>summary:hover{background:rgba(255,255,255,.06)}.krs>summary:focus-visible{outline:2px solid var(--pk);outline-offset:-2px;border-radius:6px}.krs>summary>b,.krt>b{font-weight:700}.krs[open]>summary>b{color:#f7c1d2}.kro{display:grid;grid-template-columns:66px 54px 54px;font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}.kro>span{display:flex;align-items:center;justify-content:flex-end;gap:5px}.kro b{color:#fff;font-weight:600}.krn{margin:0;padding:0 6px;font-size:13px;color:var(--mut)}#oyd .pc:has(.krs){margin-top:0}#oyd .krm{margin-top:0;border-top:0}#oyd .oya>summary::after{margin-right:-17px}#oyd .sum:empty{display:none}#oyd .sum{color:#cfe2fb;font-weight:400;min-height:0}
 #oyd .pt[data-cl]:hover{background:rgba(255,255,255,.06)}#oyd .pt:focus-visible{outline:2px solid var(--pk)}
 #oyd .pgs{color:#f7c1d2}
 #oyd .pr-G{color:#4ade80}#oyd .pr-M{color:#ff8a8a}#oyd .pr-B{color:#cbd5e1}
@@ -1381,7 +1382,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 // SEZONLAR: en yeni en başta; ilk sıradaki güncel sezondur ve verisi aşağıdaki sabitlerdedir (D, MD, ST...).
 // Biten sezonun aynı adlı sabitleri sezon/<sezon>.js dosyasında durur (araclar/sezon_arsivle.py üretir), seçilince oradan okunur.
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-31T15:09";
+const GUNCELLEME="2026-12-31T16:05";
 const SZL=["2026-2027","2025-2026","2024-2025"];
 const SZW=/github\.io$|^localhost$/.test(location.hostname);// adreste ?sezon= yalnızca sitede kullanılır
 const SZP=(()=>{let q=new URLSearchParams(location.search);if(!SZW)try{q=new URLSearchParams(sessionStorage.getItem('cs-sezon')||'')}catch(e){}return q})();
@@ -2062,7 +2063,7 @@ document.getElementById('lg').addEventListener('click',e=>{const th=e.target.clo
 // Puan durumu ile maç listesi arasında aynı takımı parlat
 {const lg=document.getElementById('lg');let cur=null;const hl=t=>{if(t===cur)return;cur=t;lg.querySelectorAll('.hlt').forEach(x=>x.classList.remove('hlt'));if(t)lg.querySelectorAll('#lgp [data-t]').forEach(x=>{if(x.dataset.t===t)x.classList.add('hlt')})};const of=e=>{const x=e.target.closest&&e.target.closest('#lgp [data-t]');return x&&x.dataset.t!==C?x.dataset.t:null};
 lg.addEventListener('pointerover',e=>{if(e.pointerType!=='touch')hl(of(e))});lg.addEventListener('pointerleave',()=>hl(null));lg.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))hl(of(e))});lg.addEventListener('focusout',()=>hl(null))}
-document.getElementById('pc').addEventListener('click',e=>{const r=e.target.closest('[data-cl]');if(!r)return;const l=r.dataset.cl,d=document.getElementById('oyd'),y=d.scrollTop;cl=cl===l?'all':l;head();draw();d.scrollTop=y;document.querySelector(`#pc [data-cl="${l}"]`).focus({preventScroll:true})});// lig satırı Özet'i süzer, Maçlar'a geçmez; seçim iki sekmede ortaktır
+document.getElementById('pc').addEventListener('click',e=>{const r=e.target.closest('[data-cl]');if(!r||r.closest('.krs[data-kz]'))return;const l=r.dataset.cl,d=document.getElementById('oyd'),y=d.scrollTop;cl=cl===l?'all':l;head();draw();d.scrollTop=y;document.querySelector(`#pc [data-cl="${l}"]`).focus({preventScroll:true})});// lig satırı Özet'i süzer, Maçlar'a geçmez; seçim iki sekmede ortaktır
 document.getElementById('pc').addEventListener('keydown',e=>{const r=e.target.closest('[data-cl]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
 {const q=document.getElementById('q'),qr=document.getElementById('qr');const norm=t=>t.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i');
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -2266,7 +2267,7 @@ const mnS=el=>{if(el.dataset.mnv)return;const m=D[+el.dataset.m];
 // Başka sezonun maç detayı: sayfa o sezona geçmez. Sezon dosyası bir kez yüklenir; szDe veriyi yalnızca pencere çizilirken (eşzamanlı) değiştirir, hemen geri koyar
 const SZV={},szYk=y=>SZV[y]||(SZV[y]=new Promise((ok,no)=>{const e=window.SEZON,j=document.createElement('script');j.src='sezon/'+y+'.js?v='+GUNCELLEME/* tarayıcı eski sezon dosyasını saklamasın */;j.onload=()=>{const v=window.SEZON;window.SEZON=e;j.remove();if(v&&v!==e){SZV[y].v=v;ok(v)}else no()};j.onerror=()=>{j.remove();no()};document.head.append(j)}),SZV[y].catch(()=>{delete SZV[y]}),SZV[y]);
 const szDe=(y,f)=>{const v=SZV[y].v,geri=[],kn=mnL,ss=SZS,sa=SZA,se=SZE,koy=(o,n)=>{if(Array.isArray(o)){const k=o.slice();n=[...n];o.length=0;o.push(...n);geri.push(()=>{o.length=0;o.push(...k)})}else if(o instanceof Set){const k=[...o];o.clear();for(const x of n)o.add(x);geri.push(()=>{o.clear();for(const x of k)o.add(x)})}else{const k={...o};n={...n};for(const x in o)delete o[x];Object.assign(o,n);geri.push(()=>{for(const x in o)delete o[x];Object.assign(o,k)})}};
- try{SZS=y;SZA=true;SZE=v;mnL=null;const t={...T};for(const l in v.TR||{})t[l]={...T.E,...v.TR[l]};koy(T,t);koy(D,v.D);for(const [o,n] of [[MD,v.MD],[PL,v.PL],[VEN,v.VEN],[MVK,v.MVK],[FRM,v.FRM],[AYRT,v.AYRT]])koy(o,n||{});koy(AYR,v.AYR||[]);const nk={};for(const k in PL)nk[PL[k].n]=k;koy(NK,nk);koy(DS,D.map((m,i)=>({m,i,k:dK(m)})).sort((a,b)=>(a.k?0:1)-(b.k?0:1)||(a.k&&b.k?a.k.s.localeCompare(b.k.s):0)||a.i-b.i).map(x=>x.m));return f()}
+ try{SZS=y;SZA=true;SZE=v;mnL=null;const t={...T};for(const l in v.TR||{})t[l]={...T.E,...v.TR[l]};koy(T,t);koy(D,v.D);for(const [o,n] of [[MD,v.MD],[PL,v.PL],[VEN,v.VEN],[MVK,v.MVK],[FRM,v.FRM],[AYRT,v.AYRT]])koy(o,n||{});koy(AYR,v.AYR||[]);koy(KD,v.KD);koy(LGB,Object.keys(v.TR));koy(DR,D.filter(m=>m.l!=='H'));const nk={};for(const k in PL)nk[PL[k].n]=k;koy(NK,nk);koy(DS,D.map((m,i)=>({m,i,k:dK(m)})).sort((a,b)=>(a.k?0:1)-(b.k?0:1)||(a.k&&b.k?a.k.s.localeCompare(b.k.s):0)||a.i-b.i).map(x=>x.m));return f()}
  finally{while(geri.length)geri.pop()();SZS=ss;SZA=sa;SZE=se;mnL=kn}};
 let szAc;// szAc('2025-2026|EK3', düğme): o sezonun maç detayını açar
 {const dlg=document.getElementById('mdl');let szN=0;
@@ -2668,7 +2669,7 @@ const czAdd=()=>{const m=nextM();if(!m)return;const L=CZ.filter(c=>c.kalan>0&&cz
 const cdTxt=el=>{el.textContent=(kalT(D[+el.dataset.k])||'Maç başladı')};
 const cdAdd=()=>{const m=nextM(),k=m&&dK(m);if(!k||!k.t)return;const t0=new Date(k.s);if(t0-new Date()<=0)return;const el=document.querySelector('#hero .hbox');if(!el)return;const s=document.createElement('span');s.className='hcd';s.dataset.k=D.indexOf(m);s.setAttribute('aria-live','off');cdTxt(s);el.insertBefore(s,el.querySelector('.hteams'));if(!window._cdI)window._cdI=setInterval(()=>document.querySelectorAll('.hcd[data-k]').forEach(cdTxt),1000)};
 // Oyuncu özetinin görüntüsü (telefon): ekrandaki kutu, yazı ve ikonların yerleri okunup tuvale çizilir, kütüphane yok
-const ozetG=async()=>{const A=document.getElementById('oyh'),LG=document.querySelector('#pc>.ptab'),MV=document.querySelector('#pc>[data-oya=m]'),acik=MV&&MV.open,P=20,N=n=>parseFloat(n)||0;
+const ozetG=async()=>{const A=document.getElementById('oyh'),LG=document.querySelector('#pc .ptab'),MV=document.querySelector('#pc [data-oya=m]'),acik=MV&&MV.open,P=20,N=n=>parseFloat(n)||0;
  if(document.fonts)await document.fonts.ready;if(MV)MV.open=true;try{
  const ra=A.getBoundingClientRect(),rl=LG&&LG.getBoundingClientRect(),rm=MV&&MV.getBoundingClientRect(),W=ra.width+2*P+(rm?ra.width+2*P:0),AT='.oyf,.ptot',bos=k=>{const n=k.nextElementSibling,q=k.getBoundingClientRect();return !q.height?0:n?n.getBoundingClientRect().top-q.top:q.height+10},ka=[...A.querySelectorAll(AT)].reduce((a,k)=>a+bos(k),0),h1=ra.height-ka+(rl?rl.height-1:0),h2=rm?rm.height-12:0,H=Math.max(h1,h2)+2*P,K=Math.min(3,Math.sqrt(16e6/(W*H))),c=document.createElement('canvas');c.width=Math.round(W*K);c.height=Math.round(H*K);
  const g=c.getContext('2d');g.scale(K,K);g.fillStyle='#0f2f66';g.fillRect(0,0,W,H);
@@ -2715,6 +2716,32 @@ const OYF='<button type="button" class="oyf" data-oyf title="Özetin görüntüs
 // Ad, fotoğraf ve toplamlar sekmelerin üstünde sabit durur
 {const h4=head;head=function(){h4();const h=document.getElementById('oyh');h.replaceChildren(...document.querySelectorAll('#pc>.czp,#pc>.bdbadge,#pc>.pctop'));const f=h.querySelector('.pph');if(f&&pk)f.insertAdjacentHTML('afterend',OYF)}}
 {const p3=pick;pick=function(){p3();pnvR()}}
+// Oyuncu penceresinde sezonlar: güncel sezon açık, geçmiş sezonlar kapalı kulakçık. Geçmiş sezonun içeriği aynı head/draw ile o sezonun verisinde (szDe) çizilip kopyalanır.
+// Yalnızca güncel sezon sayfasında ve geçmişi olan oyuncuda çıkar; takım istatistiklerine dokunmaz
+const KRO=['Erkan Tunçer'];// deneme: yalnızca bu oyuncularda çıkar; null yapılınca herkeste açılır
+if(!SZA){const h=head,d0=draw,GS=SZL.slice(1),pc=document.getElementById('pc'),KO={};let kn=null,KC={},KA={};
+ const top=()=>{const o={n:0,g:0,a:0};if(pk)for(const l of lgOf(sel).flatMap(lgK)){const q=stats(l);o.n+=q.k;o.g+=q.g;o.a+=q.a}return o};
+ const oz=o=>`<span class="kro"><span><b>${o.n||'–'}</b> maç</span><span title="Gol">${ICG}<b>${o.g||'–'}</b></span><span title="Asist">${ICA}<b>${o.a||'–'}</b></span></span>`;
+ const al=y=>{const c=KC[y]||'all',q=sel+'|'+y+'|'+c;if(q in KO)return KO[q];const p=pk,c0=cl,s0=oyaS;let R=null;
+  try{szDe(y,()=>{pk=NK[sel]||null;if(!pk)return;const o=top();if(!o.n)return;cl=c;oyaS={pk};h();d0();
+   const x=document.createElement('div');x.append(...[...pc.children].map(e=>e.cloneNode(true)));
+   x.querySelectorAll('[data-m]').forEach(b=>{const m=D[+b.dataset.m];b.dataset.szm=y+'|'+m.l+m.w;b.removeAttribute('data-m')});
+   x.querySelectorAll('.mvp2.yk').forEach(b=>b.remove());x.querySelectorAll('[id]').forEach(b=>{if(b.id==='oym')b.classList.add('krm');b.removeAttribute('id')});
+   x.querySelectorAll('[data-oya]').forEach(b=>{b.dataset.oya=y+b.dataset.oya;b.open=false});R={o,h:x.innerHTML}})}
+  finally{pk=p;cl=c0;oyaS=s0}
+  return KO[q]=R};
+ const hazir=()=>GS.every(y=>SZV[y]&&SZV[y].v);
+ head=function(){if(kn!==sel){kn=sel;KC={};KA={}}
+  const E=sel&&(!KRO||KRO.includes(sel))&&hazir()?GS.map(y=>[y,al(y)]).filter(q=>q[1]):[];h();if(!E.length)return;
+  const o=top(),t={...o},g=document.createElement('details');g.className='krs';g.dataset.ks=SZL[0];g.open=KA[SZL[0]]??true;
+  g.innerHTML=`<summary><b>${SZL[0]}</b>${oz(o)}</summary>`;g.append(...pc.childNodes);pc.append(g);
+  for(const [y,q] of E){for(const k in t)t[k]+=q.o[k];const e=document.createElement('details');e.className='krs';e.dataset.ks=e.dataset.kz=y;e.open=!!KA[y];e.innerHTML=`<summary><b>${y}</b>${oz(q.o)}</summary>${q.h}`;e.querySelectorAll('[data-oya]').forEach(b=>b.open=!!oyaS[b.dataset.oya]);pc.append(e)}
+  pc.insertAdjacentHTML('beforeend',`<div class="krt"><b>Kariyer</b>${oz(t)}</div><p class="krn">Geçmiş sezonlarda yalnızca EfendiLig maçları var. Maç sayısı, kadroda olduğu maçlardır.</p>`)};
+ pc.addEventListener('click',e=>{const a=e.target.closest('.krs>summary');if(a){KA[a.parentNode.dataset.ks]=!a.parentNode.open;return}
+  const r=e.target.closest('.krs[data-kz] [data-cl]');if(!r)return;const y=r.closest('.krs').dataset.kz,l=r.dataset.cl,d=document.getElementById('oyd'),t=d.scrollTop;KC[y]=KC[y]===l?'all':l;head();draw();d.scrollTop=t;pc.querySelector(`[data-kz="${y}"] [data-cl="${l}"]`).focus({preventScroll:true})});
+ document.getElementById('oyd').addEventListener('close',()=>{kn=null});
+ // geçmiş sezonlar sayfa açıldıktan sonra arkada bir kez yüklenir; yüklenemezse pencere eskisi gibi kalır
+ addEventListener('load',()=>setTimeout(async()=>{for(const y of GS)try{await szYk(y)}catch(e){return}if(document.getElementById('oyd').open){head();draw()}},300))}
 document.getElementById('oyn').addEventListener('click',e=>{const b=e.target.closest('[data-pnv]');if(!b)return;const w=b.dataset.pnv;sel=b.dataset.to;pk=NK[sel]||null;cl='all';setOyn();head();pick();draw();document.getElementById('oyd').scrollTop=0;const f=document.querySelector(`#oyn [data-pnv="${w}"]`);if(f)f.focus({preventScroll:true})});
 {const dk=(s,d,i)=>s.dataset.l+':'+((d.querySelector('summary')||{}).textContent||'').split('·')[0].trim();const keys=s=>{const c={};return [...s.querySelectorAll('details')].map(d=>{const b=dk(s,d);c[b]=(c[b]||0)+1;return [b+'#'+c[b],d]})};const lr0=lgRender;lgRender=function(){const st={};document.querySelectorAll('#lg section.lgc').forEach(s=>keys(s).forEach(([k,d])=>{st[k]=d.open}));lr0();document.querySelectorAll('#lg section.lgc').forEach(s=>keys(s).forEach(([k,d])=>{if(k in st)d.open=st[k]}))}}
 // GitHub sitesi: açılışta ve uygulamaya dönülünce yeni sürüm var mı bakar, varsa (açık pencere yoksa) bir kez yenilenir
@@ -2758,7 +2785,7 @@ if(SZA){heroR=szOz;document.getElementById('hero').addEventListener('click',e=>{
  L.innerHTML=SZL.map((y,i)=>`<li><button type="button" data-sz="${y}"${y===SZS?' aria-current="true"':''}>${y}${i?'':'<small>güncel</small>'}</button></li>`).join('');
  b.addEventListener('click',()=>ac(L.hidden));
  L.addEventListener('click',e=>{const q=e.target.closest('[data-sz]');if(!q)return;ac(false);if(q.dataset.sz!==SZS)szGit(q.dataset.sz)});
- document.addEventListener('click',e=>{if(!e.target.closest('#szb,#szl'))ac(false);const z=e.target.closest('[data-szm]');if(z)szAc(z.dataset.szm,z.dataset.mnv)});
+ document.addEventListener('click',e=>{if(!e.target.closest('#szb,#szl'))ac(false);const z=e.target.closest('[data-szm]');if(z&&!e.target.closest('a'))szAc(z.dataset.szm,z.dataset.mnv)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!L.hidden){ac(false);b.focus()}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-szm]')){e.preventDefault();e.target.click()}});
  // başka sezonun H2H satırından gelindiyse o maçın detayı açılır
  const k=SZP.get('mac'),i=k?D.findIndex(m=>m.l+m.w===k&&!m.bay):-1;if(i>=0)setTimeout(()=>{const t=document.createElement('button');t.dataset.m=i;document.body.appendChild(t);t.click();t.remove();if(SZW)history.replaceState(null,'',location.pathname+(SZA?'?sezon='+SZS:''))},0)}

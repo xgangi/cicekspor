@@ -1381,7 +1381,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 // SEZONLAR: en yeni en başta; ilk sıradaki güncel sezondur ve verisi aşağıdaki sabitlerdedir (D, MD, ST...).
 // Biten sezonun aynı adlı sabitleri sezon/<sezon>.js dosyasında durur (araclar/sezon_arsivle.py üretir), seçilince oradan okunur.
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-31T15:05";
+const GUNCELLEME="2026-12-31T15:09";
 const SZL=["2026-2027","2025-2026","2024-2025"];
 const SZW=/github\.io$|^localhost$/.test(location.hostname);// adreste ?sezon= yalnızca sitede kullanılır
 const SZP=(()=>{let q=new URLSearchParams(location.search);if(!SZW)try{q=new URLSearchParams(sessionStorage.getItem('cs-sezon')||'')}catch(e){}return q})();
@@ -2344,8 +2344,8 @@ let KQ={},KQS=null,KQM=null,KQY=0,KQT='kad',KPDRAW=false;
 try{KQ=JSON.parse(localStorage.getItem('cs_kq')||'null')||{}}catch(e){}
 const kqSave=()=>{try{localStorage.setItem('cs_kq',JSON.stringify(KQ))}catch(e){}};
 const kqId=m=>{const k=dK(m);return m.l+m.w+(k?'-'+(k.mo>=7?k.y:k.y-1):'')},kqBos=()=>({f:'4-2-3-1',s:Array(11).fill(null),y:[],a:[]}),kqKop=h=>({f:h.f,s:[...h.s],y:[],a:[],d:[]});
-// maçın kombini belliyse (FRM) bir kez kendiliğinden gelir (k.e: uygulanan kombin); sonradan elle değiştirilirse seçim korunur, kombin değişirse yenisi gelir
-const kqG=()=>{let q=KQ[kqId(KQM)];if(!(q&&q.h&&q.h[0]&&FORMS[q.h[0].f]))q=KQ[kqId(KQM)]={k:{j:'p',s:'p',k:'p'},h:[kqBos(),null]};const e=FRM[KQM.l+KQM.w];if(e&&(!q.k||q.k.e!==e))q.k={j:e[0],s:e[1],k:e[2],e};return q};
+// maçın kombini belliyse (FRM) bir kez kendiliğinden gelir (k.e: uygulanan kombin); sonradan elle değiştirilirse seçim korunur, kombin değişirse yenisi gelir. Belli değilse varsayılan pembe-beyaz-beyaz ('pww'; FRM'ye yazılmaz, istatistiğe katılmaz)
+const kqG=()=>{let q=KQ[kqId(KQM)];if(!(q&&q.h&&q.h[0]&&FORMS[q.h[0].f]))q=KQ[kqId(KQM)]={k:null,h:[kqBos(),null]};const b=FRM[KQM.l+KQM.w],e=b||'pww',k=q.k;if(!k||(b?k.e!==b:!k.e&&k.j+k.s+k.k==='ppp'))q.k={j:e[0],s:e[1],k:e[2],e};return q};
 // görünen yarı; 2. yarı yalnızca değişikliklerdir (d: [giren, çıkan]), ilk değişikliğe kadar 1. yarının kopyasıdır. Kalan yedekler: 1. yarının yedekleri eksi girenler
 const kq2=q=>{const b=q.h[1];if(b&&!b.d)b.d=kqFk(q.h[0],b);return b},kqH=y=>{const q=kqG();if(!y)return q.h[0];const b=kq2(q)||kqKop(q.h[0]);return {...b,y:q.h[0].y.filter(n=>!b.s.includes(n))}},kqW=()=>{const q=kqG();if(KQY&&!kq2(q))q.h[1]=kqKop(q.h[0]);return q.h[KQY]};
 // değişiklik yap: g girer, c çıkar (c kendisi sonradan girdiyse onun yerine yazılır). Sil: ikisi de eski yerine döner

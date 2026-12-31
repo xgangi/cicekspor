@@ -1381,7 +1381,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 // SEZONLAR: en yeni en başta; ilk sıradaki güncel sezondur ve verisi aşağıdaki sabitlerdedir (D, MD, ST...).
 // Biten sezonun aynı adlı sabitleri sezon/<sezon>.js dosyasında durur (araclar/sezon_arsivle.py üretir), seçilince oradan okunur.
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-31T14:54";
+const GUNCELLEME="2026-12-31T14:59";
 const SZL=["2026-2027","2025-2026","2024-2025"];
 const SZW=/github\.io$|^localhost$/.test(location.hostname);// adreste ?sezon= yalnızca sitede kullanılır
 const SZP=(()=>{let q=new URLSearchParams(location.search);if(!SZW)try{q=new URLSearchParams(sessionStorage.getItem('cs-sezon')||'')}catch(e){}return q})();
@@ -2607,7 +2607,7 @@ const fon=(g,F)=>{const n=F.length;g.fillStyle='#0a1738';g.fillRect(0,0,W,H);
  // lacivert ton ve okunurluk
  let l=g.createLinearGradient(0,480,0,680);l.addColorStop(0,'rgba(30,70,170,.5)');l.addColorStop(1,'rgba(30,70,170,.05)');g.globalCompositeOperation='soft-light';g.fillStyle=l;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
  l=g.createLinearGradient(0,0,0,H);const yk=(H-Math.min(H,F[0].c.height*W/F[0].c.width))/H;for(const [p,v] of yk>.36?[[0,.6],[Math.max(.2,yk-.12),.46],[yk,.16],[yk+.06,.04],[.9,.03],[1,S.gun?.2:.72]]:[[0,.66],[.38,.52],[.5,.34],[.62,.08],[.88,.05],[1,S.gun?.2:.82]])l.addColorStop(p,`rgba(8,17,46,${v})`);g.fillStyle=l;g.fillRect(0,0,W,H)};
-const ciz=()=>{rf=0;const s=S;if(!s)return;const g=s.c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.shadowColor='transparent';g.globalCompositeOperation='source-over';g.imageSmoothingQuality='high';g.fillStyle='#071024';g.fillRect(0,0,W,H);if(s.f.length)fon(g,s.f);else if(s.z)g.drawImage(s.z,0,0,W,H);
+const ciz=()=>{rf=0;const s=S;if(!s)return;const g=s.c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.shadowColor='transparent';g.globalCompositeOperation='source-over';g.imageSmoothingQuality='high';g.fillStyle='#071024';g.fillRect(0,0,W,H);if(s.f.length)fon(g,s.f);else if(s.z){g.drawImage(s.z,0,0,W,H);yildiz(g)}
  const ft=s.f.length>0,A=ft?(s.gun?168:196):s.gun?212:224,y=ft?(s.gun?36:44):s.gun?88:150,am=(im,n,x)=>{if(im){g.drawImage(im,x,y,A,A);return}g.save();g.strokeStyle=g.fillStyle='#fff';g.lineWidth=6;g.beginPath();g.arc(x+A/2,y+A/2,A/2-6,0,7);g.stroke();g.textAlign='center';g.textBaseline='middle';g.font=`600 80px ${BR}`;g.fillText(ini(n),x+A/2,y+A/2+4);g.restore()};am(s.ab,C,540-26-A);am(s.ar,s.r,540+26);
  g.save();g.fillStyle='#fff';g.textBaseline='alphabetic';g.shadowColor='rgba(4,10,28,.55)';g.shadowBlur=18;
  const yaz=(t,yy,px)=>{const ar=3;for(;;px-=1){g.font=`500 ${px}px ${BR}`;if(px<20||g.measureText(t).width+ar*t.length<=960)break}g.textAlign='left';let x=540-(g.measureText(t).width+ar*(t.length-1))/2;for(let i=0;i<t.length;i++){g.fillText(t[i],x+g.measureText(t.slice(0,i+1)).width-g.measureText(t[i]).width+ar*i,yy)}};
@@ -2616,6 +2616,11 @@ const ciz=()=>{rf=0;const s=S;if(!s)return;const g=s.c.getContext('2d');g.setTra
 const yen=()=>{if(!rf)rf=requestAnimationFrame(ciz)};
 const dugme=h=>{const p=d.querySelector('[data-mssh]'),i=d.querySelector('[data-msdl]');if(!p)return;let k=false;try{k=!!(S.p&&navigator.canShare&&navigator.canShare({files:[S.p]}))}catch(e){}if(h){p.hidden=!k;i.classList.toggle('pri',!k);i.hidden=k&&matchMedia('(pointer:coarse)').matches}p.disabled=i.disabled=!h};
 const bilgi=t=>{const e=d.querySelector('.msh'),n=S.f.length;e.textContent=t||(n?`${n>1?'Alttaki fotoğraf':'Fotoğraf'} kesilmeden, tamamıyla görünür. İstersen iki parmakla büyütüp kaydırabilirsin. Fotoğraflar yalnızca senin cihazında kullanılır.`:'En çok 3 fotoğraf seçebilirsin. Fotoğraflar yalnızca senin cihazında kullanılır, kaydedilmez.');e.classList.toggle('kir',!!t)};
+// hazır zeminin gökyüzüne yıldızlar: yerleri sabit, ufka doğru söner; amblem ve yazıların çevresinde yalnızca küçük ve silik olanlar, projektörlerin yakınında hiç yok. Zemin resmine dokunmaz
+const yildiz=g=>{let t=20261;const q=()=>(t=(t*16807)%2147483647)/2147483647;g.save();for(let i=0;i<230;i++){const x=q()*W,y=8+q()*752,b=q(),a0=q(),mv=q()<.3;if([107,252,827,972].some(p=>Math.hypot(x-p,y-800)<120))continue;
+ const yz=y>70&&y<400&&x>250&&x<830||y>=400&&x>90&&x<990,p=!yz&&b>.9,R=yz?.7+b*.5:p?2+q()*.7:.8+b*.9,al=(yz?.16+a0*.22:p?.95:.35+a0*.45)*Math.min(1,(790-y)/330);g.globalAlpha=al;g.fillStyle=mv?'#bcd6ff':'#fff';
+ if(p){const h=g.createRadialGradient(x,y,0,x,y,R*5);h.addColorStop(0,'rgba(190,215,255,.34)');h.addColorStop(1,'rgba(190,215,255,0)');g.save();g.fillStyle=h;g.fillRect(x-R*5,y-R*5,R*10,R*10);g.restore()}
+ g.beginPath();g.arc(x,y,R,0,7);g.fill()}g.restore()};
 const arac=()=>{const n=S.f.length;d.querySelector('[data-mgx]').hidden=!n;d.querySelector('[data-mgs]').hidden=n<2;d.querySelector('[data-mgl]').textContent=n?'Değiştir':'Fotoğraf ekle';S.c.classList.toggle('tas',!!n)};
 const oku=file=>new Promise(ok=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,2000/Math.max(i.naturalWidth,i.naturalHeight)),c=tuv(Math.max(1,Math.round(i.naturalWidth*k)),Math.max(1,Math.round(i.naturalHeight*k)));const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(i,0,0,c.width,c.height);ok({c,h:harita(c),dx:0,dy:0,z:1})};i.onerror=()=>{URL.revokeObjectURL(u);ok(null)};i.src=u});
 const foto=async L=>{const s=S,F=(await Promise.all(L.slice(0,3).map(oku))).filter(Boolean);if(S!==s)return;if(!F.length){bilgi('Bu dosya açılamadı. JPG ya da PNG bir fotoğraf seç.');return}s.f=F;arac();bilgi(F.length<Math.min(3,L.length)?'Fotoğraflardan biri açılamadı, öbürleri kullanıldı.':L.length>3?'En çok 3 fotoğraf kullanılıyor, ilk 3 tanesi alındı.':'');yen()};

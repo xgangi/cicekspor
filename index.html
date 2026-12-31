@@ -1383,7 +1383,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 // SEZONLAR: en yeni en başta; ilk sıradaki güncel sezondur ve verisi aşağıdaki sabitlerdedir (D, MD, ST...).
 // Biten sezonun aynı adlı sabitleri sezon/<sezon>.js dosyasında durur (araclar/sezon_arsivle.py üretir), seçilince oradan okunur.
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-31T16:22";
+const GUNCELLEME="2026-12-31T16:27";
 const SZL=["2026-2027","2025-2026","2024-2025"];
 const SZW=/github\.io$|^localhost$/.test(location.hostname);// adreste ?sezon= yalnızca sitede kullanılır
 const SZP=(()=>{let q=new URLSearchParams(location.search);if(!SZW)try{q=new URLSearchParams(sessionStorage.getItem('cs-sezon')||'')}catch(e){}return q})();
@@ -2720,9 +2720,9 @@ const OYF='<button type="button" class="oyf" data-oyf title="Özetin görüntüs
 // Oyuncu penceresinde sezonlar: güncel sezon açık, geçmiş sezonlar kapalı kulakçık. Geçmiş sezonun içeriği aynı head/draw ile o sezonun verisinde (szDe) çizilip kopyalanır.
 // Yalnızca güncel sezon sayfasında ve geçmişi olan oyuncuda çıkar; takım istatistiklerine dokunmaz
 if(!SZA){const h=head,d0=draw,GS=SZL.slice(1),pc=document.getElementById('pc'),KO={};let kn=null,KC={},KA={};
- // kaledeki maçlar: güncel sezonda mevki kaydından (MVK); geçmiş sezonda kadrodaki tek kayıtlı kaleci ilk 11'deyse o maç. Belirsiz maç sayılmaz
+ // kaledeki maçlar: güncel sezonda mevki kaydından (MVK); geçmiş sezonda kaleci ya Arif Metin Koç ya Gökhan Işık'tır (Gökhan'ın bilgisi): ilk 11 listesinde önce gelen. İkisi de yoksa maç sayılmaz
  const kal=()=>{if(!SZA){const c=cl;cl='all';const q=mvC().G.KL;cl=c;return q?[q.n,q.yg,q.gy]:[0,0,0]}
-  const K=new Set(KD.E.filter(x=>x[2]==='K').map(x=>NK[x[1]])),o=[0,0,0];for(const m of DR){if(m.bay||m.hs==null||!m.p)continue;const L=Object.keys(m.p).filter(k=>K.has(k));if(L.length!==1||L[0]!==pk||m.p[pk].s!=='i')continue;const y=res(m).op;o[0]++;o[1]+=y;if(!y)o[2]++}return o};
+  const K=new Set(KD.E.filter(x=>x[2]==='K').map(x=>NK[x[1]])),o=[0,0,0];for(const m of DR){if(m.bay||m.hs==null||!MD[m.l+m.w])continue;const q=MD[m.l+m.w][m.h===C?'H':'A'].xi.find(x=>K.has(NK[x[1]]));if(!q||NK[q[1]]!==pk)continue;const y=res(m).op;o[0]++;o[1]+=y;if(!y)o[2]++}return o};
  const top=()=>{const o={n:0,g:0,a:0,y:0,r:0,kn:0,ky:0,kt:0};if(pk){for(const l of lgOf(sel).flatMap(lgK)){const q=stats(l);o.n+=q.k;o.g+=q.g;o.a+=q.a;o.y+=q.yc;o.r+=q.rc}[o.kn,o.ky,o.kt]=kal()}return o};
  const krF='<svg class="ik krf" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5 2 6.3l2.2 4.6L6.5 10v11.5h11V10l2.3.9L22 6.3 16 2.5c-.8 1.6-2.2 2.4-4 2.4s-3.2-.8-4-2.4z" fill="currentColor"/></svg>';
  // kart sütunu yalnızca kariyerinde kartı olanda; kalede oynamışta gol ve asist de yalnızca varsa. t kariyer toplamı: bütün sezon satırlarında aynı sütunlar kalır

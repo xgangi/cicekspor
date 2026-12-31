@@ -1225,8 +1225,8 @@ main{padding:0}
 #lgp [data-lkx]{appearance:none;flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:15px;cursor:pointer}
 #lgp [data-lkx]:hover{background:rgba(255,255,255,.24)}
 #lgp [data-lkx]:focus-visible{outline:2px solid #f7c1d2}
-/* Hazırlık maçları: lig kartının içinde pembe çerçeveli kutu, fikstürde kesikli çerçeve */
-.lgkm.hz{border:4px solid #f7c1d2}.lgk.hz .lgkt{color:#f7c1d2}#lgp h2 img.lgkh.hz{border:3px solid #f7c1d2}@media (max-width:1000px){.lgk.hz{grid-column:1/-1}}@media (min-width:1001px){.lgks:has(>.hz){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Hazırlık maçları: lig kartının içinde açık mavi çerçeveli kutu, fikstürde kesikli çerçeve */
+.lgkm.hz{border:4px solid #9cc8f5}.lgk.hz .lgkt{color:#9cc8f5}#lgp h2 img.lgkh.hz{border:3px solid #9cc8f5}@media (max-width:1000px){.lgk.hz{grid-column:1/-1}}@media (min-width:1001px){.lgks:has(>.hz){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lba.H img,.ccl.H{background:none;object-fit:contain}
 .hzl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}.hzl li{display:grid;grid-template-columns:auto 34px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;box-sizing:border-box;padding:6px 12px;border-radius:10px;background:#0f2f66;border:1.5px dashed #4f7fc4;cursor:pointer}.hzl li:hover{background:#12366f}.hzl li:focus-visible{outline:2px solid #f7c1d2;outline-offset:-2px}.hzl .fxl{width:34px;height:34px;margin:0}.hzd{font:500 13.5px Barlow,sans-serif;color:#9cc8f5;white-space:nowrap}.hzn{min-width:0;display:grid}.hzn b{font-weight:600;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hzn small{font-size:12.5px;color:#f7c1d2}.hzn small.cn{justify-self:start;margin-top:2px;padding:0 9px;border-radius:99px;background:#c4302b;color:#fff;font-weight:600}.hzl strong{font:700 19px "Barlow Condensed",sans-serif;color:#fff;white-space:nowrap}.hzl strong.pr-G{color:#4ade80}.hzl strong.pr-M{color:#f87171}.hzl strong.pr-B{color:#cbd5e1}
 .hk.hz,.cc.hz,.cc.hz[data-m]{border:1.5px dashed #6fa8e8}.hk.hz.rG,.cc.hz.rG{border-color:#4ade80}.hk.hz.rM,.cc.hz.rM{border-color:#f87171}.hk.hz.rB,.cc.hz.rB{border-color:#d5dbe4}.rdot.hz{background:none;box-sizing:border-box;border:1.5px dashed #9cc8f5}
@@ -1379,7 +1379,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 // SEZONLAR: en yeni en başta; ilk sıradaki güncel sezondur ve verisi aşağıdaki sabitlerdedir (D, MD, ST...).
 // Biten sezonun aynı adlı sabitleri sezon/<sezon>.js dosyasında durur (araclar/sezon_arsivle.py üretir), seçilince oradan okunur.
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-31T10:15";
+const GUNCELLEME="2026-12-31T10:18";
 const SZL=["2026-2027","2025-2026","2024-2025"];
 const SZW=/github\.io$|^localhost$/.test(location.hostname);// adreste ?sezon= yalnızca sitede kullanılır
 const SZP=(()=>{let q=new URLSearchParams(location.search);if(!SZW)try{q=new URLSearchParams(sessionStorage.getItem('cs-sezon')||'')}catch(e){}return q})();

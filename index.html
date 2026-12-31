@@ -441,7 +441,7 @@ header>.in{position:relative}
 .row[data-m]{cursor:pointer}
 .row[data-m]:focus-visible{outline:2px solid var(--pkD)}
 .khint{color:var(--mut);font-size:13px}
-.pt[data-cl]{cursor:pointer}
+.pt[data-cl],.pt.hz{cursor:pointer}.pt.hz .ptl{color:#9cc8f5}#oyd .pt.hz:hover{background:rgba(255,255,255,.06)}
 .pt[data-cl].on{background:rgba(255,255,255,.09)}.pt[data-cl].on .lba{border-radius:50%;box-shadow:0 0 0 2px #f7c1d2}.ptab:has(.pt.on) .pt:not(.on)>*{opacity:.55}
 .mdl{border:0;border-radius:16px;padding:0;width:min(860px,96vw);max-height:92vh;background:#0f2f66;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .mtw{display:flex;align-items:stretch;justify-content:center;gap:14px;min-width:0}
@@ -1379,7 +1379,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 // SEZONLAR: en yeni en başta; ilk sıradaki güncel sezondur ve verisi aşağıdaki sabitlerdedir (D, MD, ST...).
 // Biten sezonun aynı adlı sabitleri sezon/<sezon>.js dosyasında durur (araclar/sezon_arsivle.py üretir), seçilince oradan okunur.
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-31T10:19";
+const GUNCELLEME="2026-12-31T10:25";
 const SZL=["2026-2027","2025-2026","2024-2025"];
 const SZW=/github\.io$|^localhost$/.test(location.hostname);// adreste ?sezon= yalnızca sitede kullanılır
 const SZP=(()=>{let q=new URLSearchParams(location.search);if(!SZW)try{q=new URLSearchParams(sessionStorage.getItem('cs-sezon')||'')}catch(e){}return q})();
@@ -1474,7 +1474,7 @@ const D=SZE.D||[
 {l:"B",w:11,d:"17 Ara Per",t:"23:00",h:"Nonni",a:C,hs:4,as:1,p:{OC:{s:"i",mn:60},ET:{s:"i",mn:60},GS:{s:"i",mn:60},V:{s:"i",mn:60},OZ:{s:"i",mn:60},AK:{s:"i",mn:60},MK:{s:"y",mn:30},TF:{s:"i",mn:60,ev:{g:1}},AA:{s:"i",mn:37,ev:{a:1}},UM:{s:"i",mn:40},KY:{s:"k"},SC:{s:"y",mn:20},YM:{s:"i",mn:60},FY:{s:"i",mn:53},SK:{s:"k"}}},
 {l:"E",w:6,d:"22 Ara Sal",t:"23:00",h:C,a:"1337 Crew FC",nt:"6. haftadan ertelenen maç",ert:1,hs:5,as:1,p:{AA:{s:"i",mn:60,ev:{g:1}},BF:{s:"i",mn:60},EA:{s:"i",mn:60},ET:{s:"i",mn:60,ev:{g:2,a:2}},FY:{s:"i",mn:55,ps:"çıktı, tekrar girdi"},GA:{s:"i",mn:35,ev:{g:1}},GS:{s:"i",mn:60,ev:{g:1}},OC:{s:"i",mn:60,ev:{a:1}},UM:{s:"i",mn:35},V:{s:"i",mn:60,ev:{a:1}},VC:{s:"i",mn:35},O:{s:"y",mn:30},G:{s:"y",mn:25},KB:{s:"y",mn:25},AM:{s:"k"},KY:{s:"k"},MK:{s:"k"},OZ:{s:"k"}}},
 {l:"B",w:12,d:"24 Ara Per",t:"22:00",h:C,a:"Wednesday",hs:5,as:1,p:{OC:{s:"i",mn:60},VC:{s:"i",mn:38,ev:{y:1}},OZ:{s:"i",mn:30},FY:{s:"i",mn:52,ps:"çıktı, tekrar girdi"},EA:{s:"i",mn:60},ET:{s:"i",mn:48},AA:{s:"i",mn:30},GS:{s:"i",mn:60},YM:{s:"i",mn:60,ev:{a:1}},ED:{s:"i",mn:52,ps:"çıktı, tekrar girdi",ev:{a:1}},TF:{s:"i",mn:60,ev:{g:4,a:1}},UM:{s:"y",mn:30,ev:{g:1,a:2}},SK:{s:"y",mn:30},O:{s:"y",mn:30},OG:{s:"y",mn:20},KY:{s:"k"}}},
-{l:"H",lg:"E",w:1,d:"29 Ara 2026 Sal",t:"22:00",h:C,a:"AC Nevizade",es:["Skor aile arasında kalsın","Soranlara güzel bir akşamdı deyin."]},
+{l:"H",lg:"E",w:1,d:"29 Ara 2026 Sal",t:"22:00",h:C,a:"AC Nevizade",es:["Skor aile arasında kalsın","Soranlara güzel bir akşamdı deyin."],oyn:{MR:["KL"],G:["SĞS"],FY:["SĞS"],EA:["SLS"],YM:["SĞO"],SK:["SLO"],MS:["SLK"],O:["SĞK","SLK"],VC:["SĞK"],UM:["FV"]}},
 {l:"K",w:2,d:"8 Oca 2027 Cum",t:"00:00",h:C,a:"Red Lions"},
 {l:"B",w:13,d:"13 Oca 2027 Çar",t:"22:00",h:"Espora",a:C},
 {l:"E",w:13,d:"18 Oca 2027 Pzt",t:"22:00",h:C,a:"Bordreaux JB"},
@@ -1780,6 +1780,7 @@ const MD=SZE.MD||{"E1":{"v":"3d0gq4gFxe0","mvp":"Ensar Atalar","H":{"xi":[[1,"Mu
 // Hava: oynanmamış maçların saatindeki tahmin, sayfa açılınca Open-Meteo'dan alınır (en çok 16 gün ilerisi). [derece, hava kodu, yağış %, rüzgâr]
 const WX={};
 const CREST=document.querySelector('.crest').src;
+// Hazırlık maçında oynayanlar D satırında oyn:{oyuncu:[mevkiler]}: yalnızca oyuncu penceresindeki "Hazırlık" satırında görünür; maç, süre, mevki ve başka hiçbir hesaba katılmaz, maç detayında kadro olarak çıkmaz
 // Hazırlık maçları: D içinde l:"H", lg: maçı düzenleyen lig ("E" ya da "B"), w: sıra numarası (MD ve VEN anahtarı H1, H2...). Yalnızca o ligin kartındaki "Hazırlık" kutusunda (maçı olmayan ligde kutu çıkmaz), fikstürde, sonraki/önceki maçta ve maç detayında görünür;
 // istatistik, form, kadro ve oyuncu sayılarına katılmaz; H2H'de "Hazırlık" yazısıyla görünür. Resmî hesaplar DR listesini kullanır. Sahası VEN'e yazılmadıysa "Saha belli değil" görünür.
 const HZI="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="#0f2f66" stroke="#f7c1d2" stroke-width="2.5"/><path d="M21.5 10h5l8 24h-21z" fill="#f7c1d2"/><path d="M19.300 17h9.400l1.900 5.500H17.400zM15.700 27.500h16.600l1.500 4.500H14.200z" fill="#0f2f66"/><rect x="10" y="33.500" width="28" height="4" rx="2" fill="#f7c1d2"/></svg>');// antrenman hunisi, Gökhan seçti
@@ -1989,9 +1990,10 @@ function head(){
  const LG=lgOf(p.n).flatMap(lgK);
  const bas=f=>Math.max(...LG.map(l=>String(f(stats(l))).length)),kW=bas(s=>s.k),mW=bas(s=>s.mn);
  const rows=LG.filter(l=>{const s=stats(l);return s.k||s.u}).map(l=>{const s=stats(l),mv=D.filter(m=>m.l===l&&MD[m.l+m.w]&&MD[m.l+m.w].mvp===p.n).length,ex=[s.g?`${ICG} ${s.g}`:'',s.a?`${ICA} ${s.a}`:'',s.yc?`${KRT(0)} ${s.yc}`:''].filter(Boolean).join(' · ');return `<div class="pt${cl===l?' on':''}" data-cl="${l}" role="button" tabindex="0" aria-pressed="${cl===l}" title="${cl===l?'Bütün turnuvaları göster':'Aşağıdaki bilgileri bu turnuvaya göre göster'}"><span class="ptl" title="${T[l].n}">${lbA(l)}<span>${T[l].n}</span></span><span><b class="nr" style="min-width:${kW}ch">${s.k}</b> maç${s.k?` <span class="pe">(${[s.i?`<span title="İlk 11">${IK.i} ${s.i}</span>`:'',s.y?`<span title="Sonradan girdi">${IK.in} ${s.y}</span>`:'',s.b?`<span title="Oynamadı">${IK.k} ${s.b}</span>`:'',s.z?`<span title="Yedek, oynama bilgisi yok">${IK.k} ${s.z}</span>`:''].filter(Boolean).join(' · ')})</span>`:''}</span><span>${SZA&&!s.mn?'':`<b class="nr nm" style="--w:${mW}ch">${s.mn||'–'}</b><b>${s.mn?' dk':''}</b> süre`}</span><span>${ex||''}${s.u?`${ex?' · ':''}${s.u} maçta kadro bilgisi yok`:''}</span><span class="pmv">${mv?`<span class="mvb" title="Maçın oyuncusu seçildi: ${mv} kez">${MVI}<b>${mv}</b><small>maçın oyuncusu</small></span>`:''}</span></div>`}).join('');
+ const hzO=DS.filter(m=>m.l==='H'&&m.oyn&&m.oyn[pk]&&(m.hs!=null||esB(m))),hzS=hzO[hzO.length-1],hzR=hzS?`<div class="pt hz" data-m="${D.indexOf(hzS)}" role="button" tabindex="0" title="Hazırlık maçının detayı (toplamlara katılmaz)"><span class="ptl">${lbA('H',hzS)}<span>Hazırlık</span></span><span><b class="nr" style="min-width:${kW}ch">${hzO.length}</b> maç</span><span>${hzS.h===C?hzS.a:hzS.h}</span><span>${hzS.oyn[pk].map(y=>MVY[y][0]).join(', ')}</span><span class="pmv"></span></div>`:'';
  const all=LG.map(stats),tm=all.reduce((a,x)=>a+x.mn,0),tk=all.reduce((a,x)=>a+x.k,0);
  const czN=czOf(p.n).map(x=>`<p class="czp"><svg class="nmi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg> <b>Cezalı · ${x.kalan} maç kaldı</b> (${x.l==='E'?'EfendiLig':'Bosphorus'} · ${x.tur}). Oynayamayacağı maç: ${czM(x).map(m=>m.d+' '+(m.h===C?m.a:m.h)).join(', ')}. ${x.sebep}</p>`).join('');
- document.getElementById('pc').innerHTML=czN+`<div class="pctop">${av(pk,'pph')}<div><div class="pn"><span class="no">#${p.no}</span>${p.n}${ayr(p.n)}</div><div class="pd">${(!p.bd[0]&&p.bd[1])?`${p.bd[2]} ${AYF[p.bd[1]]} · yaş bilinmiyor`:p.bd[1]?`${p.bd[2]} ${AYF[p.bd[1]]} ${p.bd[0]} · ${age(p.bd)} yaşında`:p.bd[0]?`D. ${p.bd[0]} · ${new Date().getFullYear()-p.bd[0]} yaşında (yaklaşık)`:''}</div>${plF()}</div>${LG.length?`<div class="ptot"><b>${tk}</b><span>maç</span>${SZA&&!tm?'':`<b>${tm?dkF(tm,pk):'–'}</b><span>toplam süre</span>`}</div>`:''}</div>${LG.length?`<div class="ptab">${rows}</div>${mvR()}`:`<p class="empty">${f} bu ligin kadrosunda değil.</p>`}${!LG.length||tm||SZA?'':`<p class="pnote">${f} için oynama süresi girilmedi.</p>`}`;}
+ document.getElementById('pc').innerHTML=czN+`<div class="pctop">${av(pk,'pph')}<div><div class="pn"><span class="no">#${p.no}</span>${p.n}${ayr(p.n)}</div><div class="pd">${(!p.bd[0]&&p.bd[1])?`${p.bd[2]} ${AYF[p.bd[1]]} · yaş bilinmiyor`:p.bd[1]?`${p.bd[2]} ${AYF[p.bd[1]]} ${p.bd[0]} · ${age(p.bd)} yaşında`:p.bd[0]?`D. ${p.bd[0]} · ${new Date().getFullYear()-p.bd[0]} yaşında (yaklaşık)`:''}</div>${plF()}</div>${LG.length?`<div class="ptot"><b>${tk}</b><span>maç</span>${SZA&&!tm?'':`<b>${tm?dkF(tm,pk):'–'}</b><span>toplam süre</span>`}</div>`:''}</div>${LG.length?`<div class="ptab">${rows}${hzR}</div>${mvR()}`:`<p class="empty">${f} bu ligin kadrosunda değil.</p>`}${!LG.length||tm||SZA?'':`<p class="pnote">${f} için oynama süresi girilmedi.</p>`}`;}
 }
 const F=[["all","Hepsi"],["B","Bosphorus"],["E","EfendiLig"]];
 const P=[];// oyuncu detayında yalnızca kadroda olduğu maçlar listelenir, süzgeç düğmesi yok

@@ -1381,7 +1381,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 // SEZONLAR: en yeni en başta; ilk sıradaki güncel sezondur ve verisi aşağıdaki sabitlerdedir (D, MD, ST...).
 // Biten sezonun aynı adlı sabitleri sezon/<sezon>.js dosyasında durur (araclar/sezon_arsivle.py üretir), seçilince oradan okunur.
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-31T15:01";
+const GUNCELLEME="2026-12-31T15:05";
 const SZL=["2026-2027","2025-2026","2024-2025"];
 const SZW=/github\.io$|^localhost$/.test(location.hostname);// adreste ?sezon= yalnızca sitede kullanılır
 const SZP=(()=>{let q=new URLSearchParams(location.search);if(!SZW)try{q=new URLSearchParams(sessionStorage.getItem('cs-sezon')||'')}catch(e){}return q})();
@@ -2080,7 +2080,8 @@ const sh=n=>{const w=n.split(' ');return w.length>2?w[0][0]+'. '+w.slice(1).join
 
 // Maçta giydiğimiz kombin: lig+hafta > forma, şort, konç (p pembe, b mavi, w beyaz). Gökhan verir, tahmin edilmez; kaydı olmayan maçta kombin çizilmez
 const KN={p:'Pembe',b:'Mavi',w:'Beyaz'};
-const FRM=SZE.FRM||{H1:'bww',B12:'bbb',E6:'pww',B11:'pbb',E12:'pww',B10:'bww',E11:'bbb',K1:'pww',E10:'bbw',B9:'pww',E9:'pww',B8:'bbb',E8:'pww',B7:'pbb',E7:'bbw',B6:'bbb',B5:'pbb',E4:'pww',B4:'pbb',E5:'bww',B3:'bbb',E3:'bbw',B2:'pbp',E2:'pww',B1:'bbb',E1:'ppw'};
+// Oynanmamış maçın kombini de buraya yazılır: "Maç kadrosu" o formayla açılır (kqG), istatistiğe maç oynanınca katılır
+const FRM=SZE.FRM||{K2:'bww',H1:'bww',B12:'bbb',E6:'pww',B11:'pbb',E12:'pww',B10:'bww',E11:'bbb',K1:'pww',E10:'bbw',B9:'pww',E9:'pww',B8:'bbb',E8:'pww',B7:'pbb',E7:'bbw',B6:'bbb',B5:'pbb',E4:'pww',B4:'pbb',E5:'bww',B3:'bbb',E3:'bbw',B2:'pbp',E2:'pww',B1:'bbb',E1:'ppw'};
 const frA=k=>`${KN[k[0]]} forma, ${KN[k[1]].toLocaleLowerCase('tr')} şort, ${KN[k[2]].toLocaleLowerCase('tr')} konç`;
 let TSR,TSL,TGL;function tsOz(t){const LS=lgK(t),o={n:0,G:0,B:0,M:0,g:0,y:0,s:0};
  for(const m of D){if(m.bay||m.hs==null||!LS.includes(m.l))continue;const x=res(m);o.n++;o[x.r]++;o.g+=x.me;o.y+=x.op;if(!x.op)o.s++}
@@ -2343,7 +2344,8 @@ let KQ={},KQS=null,KQM=null,KQY=0,KQT='kad',KPDRAW=false;
 try{KQ=JSON.parse(localStorage.getItem('cs_kq')||'null')||{}}catch(e){}
 const kqSave=()=>{try{localStorage.setItem('cs_kq',JSON.stringify(KQ))}catch(e){}};
 const kqId=m=>{const k=dK(m);return m.l+m.w+(k?'-'+(k.mo>=7?k.y:k.y-1):'')},kqBos=()=>({f:'4-2-3-1',s:Array(11).fill(null),y:[],a:[]}),kqKop=h=>({f:h.f,s:[...h.s],y:[],a:[],d:[]});
-const kqG=()=>{const q=KQ[kqId(KQM)];return q&&q.h&&q.h[0]&&FORMS[q.h[0].f]?q:KQ[kqId(KQM)]={k:{j:'p',s:'p',k:'p'},h:[kqBos(),null]}};
+// maçın kombini belliyse (FRM) bir kez kendiliğinden gelir (k.e: uygulanan kombin); sonradan elle değiştirilirse seçim korunur, kombin değişirse yenisi gelir
+const kqG=()=>{let q=KQ[kqId(KQM)];if(!(q&&q.h&&q.h[0]&&FORMS[q.h[0].f]))q=KQ[kqId(KQM)]={k:{j:'p',s:'p',k:'p'},h:[kqBos(),null]};const e=FRM[KQM.l+KQM.w];if(e&&(!q.k||q.k.e!==e))q.k={j:e[0],s:e[1],k:e[2],e};return q};
 // görünen yarı; 2. yarı yalnızca değişikliklerdir (d: [giren, çıkan]), ilk değişikliğe kadar 1. yarının kopyasıdır. Kalan yedekler: 1. yarının yedekleri eksi girenler
 const kq2=q=>{const b=q.h[1];if(b&&!b.d)b.d=kqFk(q.h[0],b);return b},kqH=y=>{const q=kqG();if(!y)return q.h[0];const b=kq2(q)||kqKop(q.h[0]);return {...b,y:q.h[0].y.filter(n=>!b.s.includes(n))}},kqW=()=>{const q=kqG();if(KQY&&!kq2(q))q.h[1]=kqKop(q.h[0]);return q.h[KQY]};
 // değişiklik yap: g girer, c çıkar (c kendisi sonradan girdiyse onun yerine yazılır). Sil: ikisi de eski yerine döner
@@ -2611,7 +2613,7 @@ const ciz=()=>{rf=0;const s=S;if(!s)return;const g=s.c.getContext('2d');g.setTra
  const ft=s.f.length>0,A=ft?(s.gun?144:168):s.gun?174:184,y=ft?(s.gun?64:62):s.gun?150:178,am=(im,n,x)=>{if(im){g.drawImage(im,x,y,A,A);return}g.save();g.strokeStyle=g.fillStyle='#fff';g.lineWidth=6;g.beginPath();g.arc(x+A/2,y+A/2,A/2-6,0,7);g.stroke();g.textAlign='center';g.textBaseline='middle';g.font=`600 80px ${BR}`;g.fillText(ini(n),x+A/2,y+A/2+4);g.restore()};am(s.ab,C,540-22-A);am(s.ar,s.r,540+22);
  g.save();g.fillStyle='#fff';g.textBaseline='alphabetic';g.shadowColor='rgba(4,10,28,.55)';g.shadowBlur=18;
  const yaz=(t,yy,px)=>{const ar=3;for(;;px-=1){g.font=`500 ${px}px ${BR}`;if(px<20||g.measureText(t).width+ar*t.length<=960)break}g.textAlign='left';let x=540-(g.measureText(t).width+ar*(t.length-1))/2;for(let i=0;i<t.length;i++){g.fillText(t[i],x+g.measureText(t.slice(0,i+1)).width-g.measureText(t[i]).width+ar*i,yy)}};
- g.textAlign='center';if(s.gun){/* maç gününden önce: iki kulüp adı aynı boyda */const N=['ÇİÇEKSPOR',buyukAd(s.r)];let px=ft?116:128;for(;;px-=2){g.font=`italic 800 ${px}px ${BC}`;if(px<60||N.every(n=>g.measureText(n).width<=880))break}const ar=px*.95,y1=(ft?430:575)-ar/2;g.fillText(N[0],540,y1);g.fillText(N[1],540,y1+ar);yaz(s.tur,y1-px*1.06,ft?32:36);yaz(s.gun,y1+ar+(ft?58:68),ft?36:40);if(s.yer)yaz(s.yer,y1+ar+(ft?102:120),ft?31:34)}else{{const u=ft?-176:0;yaz(s.tur,492+u,38);g.textAlign='center';g.font=`italic 800 206px ${BC}`;g.fillText('MATCHDAY',540,662+u);yaz(s.yer,734+u,38)}yaz(`ÇİÇEKSPOR  V  ${buyukAd(s.r)}`,1292,34)}g.restore();
+ g.textAlign='center';if(s.gun){/* maç gününden önce: iki kulüp adı aynı boyda */const N=['ÇİÇEKSPOR',buyukAd(s.r)];let px=ft?93:102;for(;;px-=2){g.font=`italic 800 ${px}px ${BC}`;if(px<60||N.every(n=>g.measureText(n).width<=880))break}const ar=px*.95,y1=(ft?404:541)-ar/2;g.fillText(N[0],540,y1);g.fillText(N[1],540,y1+ar);yaz(s.tur,y1-px*1.06,ft?26:29);yaz(s.gun,y1+ar+(ft?47:55),ft?29:32);if(s.yer)yaz(s.yer,y1+ar+(ft?83:97),ft?25:27)}else{{const u=ft?-140:0;yaz(s.tur,430+u,30);g.textAlign='center';g.font=`italic 800 165px ${BC}`;g.fillText('MATCHDAY',540,576+u);yaz(s.yer,634+u,30)}yaz(`ÇİÇEKSPOR  V  ${buyukAd(s.r)}`,1292,27)}g.restore();
  clearTimeout(bt);const no=++sr;dugme(false);bt=setTimeout(()=>s.c.toBlob(b=>{if(S!==s||no!==sr||!b)return;s.b=b;try{s.p=new File([b],s.ad,{type:'image/jpeg'})}catch(e){s.p=null}dugme(true)},'image/jpeg',.94),220)};
 const yen=()=>{if(!rf)rf=requestAnimationFrame(ciz)};
 const dugme=h=>{const p=d.querySelector('[data-mssh]'),i=d.querySelector('[data-msdl]');if(!p)return;let k=false;try{k=!!(S.p&&navigator.canShare&&navigator.canShare({files:[S.p]}))}catch(e){}if(h){p.hidden=!k;i.classList.toggle('pri',!k);i.hidden=k&&matchMedia('(pointer:coarse)').matches}p.disabled=i.disabled=!h};

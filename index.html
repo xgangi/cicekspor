@@ -1383,7 +1383,7 @@ summary.tss h2 .hic{margin:0 18px 0 8px}.calk{justify-content:center}}
 // SEZONLAR: en yeni en başta; ilk sıradaki güncel sezondur ve verisi aşağıdaki sabitlerdedir (D, MD, ST...).
 // Biten sezonun aynı adlı sabitleri sezon/<sezon>.js dosyasında durur (araclar/sezon_arsivle.py üretir), seçilince oradan okunur.
 // Veri her güncellendiğinde yalnızca bu satırı değiştir:
-const GUNCELLEME="2026-12-31T17:17";
+const GUNCELLEME="2026-12-31T17:33";
 const SZL=["2026-2027","2025-2026","2024-2025"];
 const SZW=/github\.io$|^localhost$/.test(location.hostname);// adreste ?sezon= yalnızca sitede kullanılır
 const SZP=(()=>{let q=new URLSearchParams(location.search);if(!SZW)try{q=new URLSearchParams(sessionStorage.getItem('cs-sezon')||'')}catch(e){}return q})();
@@ -2707,8 +2707,11 @@ const ozetG=async()=>{const A=document.getElementById('oyh'),LG=document.querySe
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-oyf]');if(!b||b.disabled)return;b.disabled=true;try{await ozetG()}finally{b.disabled=false}});
 document.getElementById('kpd').addEventListener('close',e=>{delete e.currentTarget.dataset.oyg});
 // Oyuncu detayında önceki/sonraki: yukarıdaki oyuncu listesinin görünen sırasını izler, uçlarda başa/sona döner
+// Kadro'dan açılan oyuncuda önceki / sonraki, listenin o anki sırasını ve süzgecini izler; başka yerden açılınca ada göredir
+let PNL=null;document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#kdg [data-go],#kdm [data-kvn]');if(a)PNL=[...new Set([...document.querySelectorAll(a.dataset.go?'#kdg [data-go]':'#kdm [data-kvn]')].map(b=>b.dataset.go||b.dataset.kvn))]},true);
+{const d=document.getElementById('oyd');d.addEventListener('close',()=>{if(!d.open)PNL=null})}
 const pnvR=()=>{const pc=document.getElementById('oyn');if(!pc)return;const old=pc.querySelector('.pnv');if(old)old.remove();if(!sel)return;
- const L=[...document.querySelectorAll('#ps button[data-n]')].map(b=>b.dataset.n),n=L.length,i=L.indexOf(sel);if(!n||(n===1&&i===0))return;
+ const L=PNL&&PNL.includes(sel)?PNL:[...document.querySelectorAll('#ps button[data-n]')].map(b=>b.dataset.n),n=L.length,i=L.indexOf(sel);if(!n||(n===1&&i===0))return;
  let p,s;if(i>=0){p=L[(i-1+n)%n];s=L[(i+1)%n]}else{let j=L.findIndex(x=>x.localeCompare(sel,'tr')>0);if(j<0)j=n;p=L[(j-1+n)%n];s=L[j%n]}
  const el=document.createElement('div');el.className='pnv';el.setAttribute('role','group');el.setAttribute('aria-label','Oyuncular arasında geçiş');
  el.innerHTML=`<button type="button" data-pnv="p" data-to="${p}" title="Önceki oyuncu: ${p}" aria-label="Önceki oyuncu: ${p}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>${sh(p)}</span></button><span class="pnc">${i>=0?`${i+1} / ${n}`:''}</span><button type="button" data-pnv="s" data-to="${s}" title="Sonraki oyuncu: ${s}" aria-label="Sonraki oyuncu: ${s}"><span>${sh(s)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;pc.prepend(el)};
